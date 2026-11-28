@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#05070c" name="theme-color"/><script>try{var t=localStorage.getItem("swarm-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script><meta content="light" name="color-scheme"/><title>On the threats and prospects of Agent Swarms</title><meta content="A long-form draft review of agent swarms: definition, collective behaviour, threats, prospects, evaluation, and open challenges." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet"/><style>
+:root{color-scheme:light;--bg:#fffefa;--paper:#fff;--ink:#25292c;--mute:#60666b;--line:#e2e2de;--soft:#f6f5f1;--teal:#436573;--coral:#a94b3a;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--reading:790px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.78 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--coral)}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}button{cursor:pointer}sup{font-size:.68em;line-height:0;vertical-align:super}img{max-width:100%;display:block}p{margin:0 0 1.18em}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.025em;margin:0;text-wrap:pretty}h1,h2{font-family:var(--serif);font-weight:600}h3,h4{font-family:var(--sans);font-weight:650}h1{font-size:clamp(38px,4.8vw,66px);letter-spacing:-.044em}h2{font-size:clamp(30px,3.3vw,40px)}h3{font-size:25px}h4{font-size:19px}strong{font-weight:700}.skip{position:absolute;top:-100px;left:12px;background:#fff;z-index:99;padding:10px}.skip:focus{top:8px}
+.sitebar{position:sticky;top:0;background:rgba(255,254,250,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}.sitebar-inner{height:61px;max-width:1390px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:16px}.wordmark{color:var(--ink);text-decoration:none;font:600 20px/1 var(--serif);letter-spacing:-.035em;display:flex;align-items:center;gap:9px}.wordmark svg{width:24px;height:24px}.sitebar-right{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--mute)}.sitebar-right a{text-decoration:none;font-weight:600}.progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;pointer-events:none}.progress i{display:block;height:100%;background:var(--teal);width:0}.mobile-toc-toggle{display:none;border:1px solid var(--line);background:var(--paper);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600}
+.page-shell{max-width:1390px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:clamp(32px,5vw,78px);align-items:start}.sidebar{position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto;scrollbar-width:thin;padding:37px 16px 36px 0;border-right:1px solid var(--line);font-size:13px;line-height:1.44}.sidebar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:var(--mute);font-size:11px;letter-spacing:.10em;text-transform:uppercase;font-weight:700}.toc-link{display:block;color:var(--mute);text-decoration:none;padding:6px 9px 6px 11px;margin-left:0;border-left:2px solid transparent;transition:background .15s,color .15s;border-radius:0 4px 4px 0}.toc-link.level-2{font-weight:650;color:var(--ink);margin-top:4px}.toc-link.level-3{padding-left:22px;font-size:12.5px}.toc-link.level-4{padding-left:34px;font-size:12px}.toc-link:hover{background:var(--soft);color:var(--ink)}.toc-link.active{background:#ebf0ef;color:#284d5a;border-left-color:var(--teal);font-weight:650}.sidebar-bottom{border-top:1px solid var(--line);padding:14px 8px 0;margin-top:18px;color:var(--mute);font-size:11px}.reading{width:100%;max-width:960px;margin:0 auto;padding:0 0 80px}.masthead{padding:56px 0 36px;border-bottom:1px solid var(--line)}.eyebrow{font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:18px}.eyebrow:before{content:"";width:20px;height:2px;background:var(--coral)}.masthead h1{max-width:900px;margin-bottom:26px}.masthead .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:12px;color:var(--mute);margin-top:16px}.hero-meta a{font-weight:600}.hero-meta .dotsep{height:3px;width:3px;background:var(--mute);border-radius:50%}
+.swarm{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.plate-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 0;color:var(--mute);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.plate-index{color:var(--coral)}.swarm .cap{border-top:1px solid var(--line);padding:12px 16px;color:var(--mute);font-size:12px;line-height:1.55}.legend{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;color:var(--ink);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#51585a}.dot.risk{background:#c0121f}.swarm-count{margin-left:auto;font-variant-numeric:tabular-nums;color:#c0121f;font-size:11px}.figure-note{display:block;font-size:11px;margin-top:5px;color:var(--mute)}.swarm.scifi{--hud:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:#05070c;border-color:#1a2130;color:#cfe0f5}
+.swarm.scifi .plate-head{color:#7d8ba3;font-family:var(--hud);font-size:10px;letter-spacing:.08em}
+.swarm.scifi .plate-index{color:#ff4f9a}
+.swarm-stage{position:relative;aspect-ratio:16/7.2;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0d1424 0%,#05070c 70%)}
+.swarm-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.swarm-stage:focus-visible{outline:2px solid #4fe3ff;outline-offset:-2px}
+.story-status{display:flex;flex-wrap:wrap;gap:4px 22px;padding:9px 16px;border-top:1px solid #1a2130;font:11px/1.4 var(--hud);color:#6f7d95}
+.story-status b{color:#e6f1ff;font-weight:600;margin-left:6px}
+.story-status b.ok{color:#5dffb0}.story-status b.bad{color:#ff4f9a}
+.step-caption{padding:11px 16px 2px;min-height:80px}
+.step-caption .step-sec{display:inline-block;font:600 10px/1 var(--hud);letter-spacing:.06em;color:#4fe3ff;margin-bottom:6px}
+.step-caption b{display:block;font-size:15px;color:#f2f6ff;font-family:var(--serif);font-weight:600;line-height:1.3}
+.step-caption .step-desc{display:block;font-size:12.5px;color:#93a1b8;margin-top:3px;line-height:1.5}
+.step-rail{display:flex;align-items:center;gap:8px;padding:8px 16px 12px}
+.swarm.scifi button{font-family:var(--hud)}
+.step-nav,#stepPlay{min-width:32px;min-height:32px;padding:0;border:1px solid #263047;background:#0b101b;color:#cfe0f5;border-radius:4px;font-size:14px;line-height:1}
+.step-nav:hover,#stepPlay:hover,#stepReplay:hover{border-color:#4fe3ff;color:#fff}
+.step-nav:disabled{opacity:.35}
+#stepPlay{font-size:11px}
+#stepPlay[aria-pressed=true]{background:#4fe3ff;color:#05070c;border-color:#4fe3ff}
+.step-dots{display:flex;gap:6px;margin:0 2px}
+.step-dot{width:8px;height:8px;border-radius:50%;padding:0;border:1px solid #2a3550;background:#0b101b}
+.step-dot.visited{background:#2a3550}
+.step-dot.current{background:#ff4f9a;border-color:#ff4f9a;width:18px;border-radius:5px;box-shadow:0 0 8px #ff4f9a99}
+#stepReplay{margin-left:auto;font-size:11px;font-weight:600;min-height:32px;padding:0 11px;background:#0b101b;border:1px solid #263047;color:#cfe0f5;border-radius:4px}
+.swarm.scifi .cap{border-top:1px solid #1a2130;color:#7d8ba3}
+.swarm.scifi .legend{color:#cfe0f5}
+.swarm.scifi .figure-note{color:#6f7d95}
+.dot.gold{background:#ffc23a;box-shadow:0 0 6px #ffc23a}
+.swarm.scifi .dot.risk{background:#ff4f9a;box-shadow:0 0 6px #ff4f9a}
+.dot.ok{background:#5dffb0;box-shadow:0 0 6px #5dffb0}
+@media(max-width:520px){.swarm-stage{aspect-ratio:4/3}.step-caption{padding:9px 12px 2px;min-height:100px}.step-caption b{font-size:14px}.story-status{padding:8px 12px}.step-rail{padding:6px 12px 10px;flex-wrap:wrap}#stepReplay{margin-left:0}}
+.author-block{margin-top:26px}.metadata-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--mute);margin:0 0 9px}#authorlist{font-size:15px;line-height:1.9;margin:0 0 20px}.author{display:inline-block;white-space:nowrap}.author a{font-weight:500;text-decoration-color:#b6bdbd;text-decoration-thickness:1px}.author sup{color:var(--teal);font-weight:600;margin-left:1px}.aff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;align-items:start}.aff-item{position:relative;display:flex;align-items:center;min-height:45px;gap:11px;padding-top:10px}.aff-num{position:absolute;left:-2px;top:-2px;z-index:2;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.08);font:700 10px/1 var(--sans);color:var(--ink)}.aff-mark{display:grid;place-items:center start;width:88px;height:36px;flex:0 0 88px;background:transparent}.aff-mark img{display:none;max-width:88px;max-height:32px;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}.aff-mark img.loaded{display:block}.aff-fallback{font:600 10px/1 var(--sans);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:7px}.aff-fallback[hidden]{display:none}.aff-name{font-size:12px;line-height:1.45;color:var(--ink)}.aff-name sup{margin-right:4px;color:var(--teal)}.author-note{font-size:12px;color:var(--mute);margin:15px 0 0;line-height:1.6}.extra-affiliations{font-size:12px;color:var(--mute);margin-top:12px}.extra-affiliations summary{cursor:pointer}.extra-affiliations ol{padding-left:24px;line-height:1.55;columns:2;column-gap:24px}.extra-affiliations li{break-inside:avoid;margin:4px 0}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.action{border:1px solid var(--line);padding:6px 12px;border-radius:5px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}.action[aria-disabled=true]{color:var(--mute)}
+.article{max-width:var(--reading);margin:0 auto;padding-top:7px;font-size:17px;line-height:1.82}.article>p,.article>ol:not(.references-list),.article>ul{margin-bottom:1.2em}.article a{overflow-wrap:anywhere}.section-heading{position:relative;scroll-margin-top:18px}.article h2{margin:65px 0 23px;padding-top:16px;border-top:1px solid var(--line)}.article h2:first-child{margin-top:32px;border-top:0;padding-top:0}.article h3{margin:38px 0 15px}.article h4{margin:29px 0 12px}.heading-anchor{position:absolute;left:-23px;top:0;color:var(--mute);opacity:0;text-decoration:none;font:500 18px/1.5 var(--sans)}.article h2 .heading-anchor{top:16px}.article h2:first-child .heading-anchor{top:0}.section-heading:hover .heading-anchor,.heading-anchor:focus{opacity:1}.article p sup{color:var(--teal);font-weight:600}.article li{margin-bottom:7px}.article ol,.article ul{padding-left:1.55em}.pending{font-size:14px;color:var(--mute);background:var(--soft);padding:12px 15px;border-left:2px solid #b9bab2;line-height:1.6}.pending span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}.draft-notes{font-size:12.5px;line-height:1.65;color:var(--mute);background:#f7f6f2;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;padding:8px 12px}.draft-notes summary{cursor:pointer;font-weight:600}.draft-notes>div{padding-top:10px}.draft-notes p:last-child,.draft-notes ul:last-child,.draft-notes ol:last-child{margin-bottom:0}.paper-figure,.interactive-figure,.table-figure{margin:32px 0 34px}.paper-figure img{width:100%;height:auto;object-fit:contain;border:1px solid var(--line);background:#fff;border-radius:6px}.paper-figure figcaption,.interactive-figure figcaption,.table-figure figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:10px}.paper-figure figcaption strong,.table-figure figcaption strong{color:var(--ink)}.fig-status{display:block;font-size:11px;color:var(--mute)}.table-figure figcaption{margin:0 0 10px}.table-figure figcaption p{margin:0}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.table-figure table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}.table-figure th,.table-figure td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}.table-figure th{background:var(--soft);font-weight:650}.table-figure tr:last-child>*{border-bottom:0}.table-figure tr>*:last-child{border-right:0}.table-figure td p,.table-figure th p{margin:0}.interactive-figure{padding:18px 20px;border:1px solid var(--line);border-radius:7px;background:var(--soft)}.figure-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:9px}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:25px;align-items:center}.calc h4{margin:0 0 9px}.calc p{font-size:14px;line-height:1.6}.calc label{display:block;font-size:13px;font-weight:600;margin:11px 0 4px}.calc input{width:100%;accent-color:var(--coral)}.calc output{font-variant-numeric:tabular-nums}.big{font:500 clamp(40px,6vw,67px)/1 var(--serif);color:var(--coral);letter-spacing:-.045em}.calc .big+div{font-size:13px;line-height:1.45}.meter{height:7px;border-radius:99px;background:#e0dfd8;overflow:hidden;margin-top:12px}.meter i{height:100%;display:block;background:var(--coral);width:0;transition:width .2s}.reference-note{font-size:13px;color:var(--mute);line-height:1.6}.article .references-list{font-size:14px;line-height:1.65;margin:0;padding-left:2.1em}.references-list li{padding-left:5px;margin-bottom:10px;overflow-wrap:anywhere}.references-list li::marker{color:var(--mute);font-variant-numeric:tabular-nums}.citebox{position:relative;margin-top:20px}.citebox pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:43px 18px 18px}.copy{position:absolute;right:9px;top:9px;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:5px 11px;font-size:12px}.footer{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding:22px 0;margin-top:52px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.footer a{text-decoration:none}
+@media(min-width:1450px){.reading{max-width:1000px}.article{--reading:820px}}
+@media(max-width:1000px){.page-shell{grid-template-columns:212px minmax(0,1fr);gap:26px;padding:0 20px}.sidebar{padding-right:12px}.masthead{padding-top:42px}.aff-mark{width:75px;flex-basis:75px}.aff-mark img{max-width:75px}.article{font-size:16.5px}.sitebar-inner{padding:0 20px}}
+@media(max-width:780px){.page-shell{display:block;padding:0 22px}.reading{max-width:790px;padding-bottom:36px}.mobile-toc-toggle{display:block}.sidebar{display:none;position:fixed;left:0;top:61px;width:min(330px,90vw);height:calc(100dvh - 61px);background:var(--bg);z-index:19;box-shadow:7px 0 32px rgba(0,0,0,.09);padding:20px;overscroll-behavior:contain}.sidebar.open{display:block}.sitebar-right{gap:10px}.sitebar-right .top-cite{display:none}.masthead{padding:35px 0 30px}.article h2{margin-top:45px}.heading-anchor{display:none}.swarm-stage{aspect-ratio:1.9/1}.aff{gap:8px 13px}.author-note{line-height:1.7}.extra-affiliations ol{columns:1}}
+@media(max-width:520px){.page-shell{padding:0 17px}.sitebar-inner{padding:0 16px}.wordmark{font-size:18px}.sitebar-right .draft-state{display:none}.masthead h1{font-size:39px;margin-bottom:20px}.aff{grid-template-columns:1fr}.aff-item{min-height:38px}.aff-mark{width:90px;flex-basis:90px}.aff-mark img{max-width:90px}.author{white-space:normal}.swarm-stage{aspect-ratio:1.55/1;min-height:190px}.swarm-count{margin-left:0}.article{font-size:16px;line-height:1.78}.article h3{font-size:22px}.article h4{font-size:18px}.calc{grid-template-columns:1fr}.interactive-figure{padding:14px}.table-figure table{min-width:420px}.plate-head{padding:10px 12px 0}.swarm .cap{padding:10px 12px}.swarm-controls{right:8px;top:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.sitebar,.sidebar,.swarm-controls,.buttons,.copy,.draft-notes,.extra-affiliations{display:none!important}.page-shell{display:block;padding:0}.reading,.article{max-width:none;padding:0}.masthead{padding-top:0}.article h2{break-after:avoid}.paper-figure,.table-figure{break-inside:avoid}.swarm-stage{height:200px}.footer{display:none}}
+/* dark page: matches the figure viewport */
+html[data-theme=dark]{color-scheme:dark;--bg:#05070c;--paper:#0a0e17;--ink:#e3eaf5;--mute:#8d9ab0;--line:#1c2433;--soft:#0c1220;--teal:#4fe3ff;--coral:#ff4f9a}
+html[data-theme=dark] body{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] .skip{background:#0a0e17}
+html[data-theme=dark] .sitebar{background:rgba(5,7,12,.9)}
+html[data-theme=dark] .toc-link.active{background:#0f1a2b;color:#bfeeff}
+html[data-theme=dark] .author a{text-decoration-color:#3a4660}
+html[data-theme=dark] .pending{border-left-color:#33405a}
+html[data-theme=dark] .draft-notes{background:#0c1220}
+html[data-theme=dark] .meter{background:#1c2433}
+html[data-theme=dark] .sidebar{box-shadow:7px 0 32px rgba(0,0,0,.6)}
+html[data-theme=dark] .table-scroll{background:var(--paper)}
+html[data-theme=dark] .aff-mark{background:#e9eef5;border-radius:6px;padding:3px 5px;box-sizing:content-box}
+html[data-theme=dark] .paper-figure img{border-color:#1c2433}
+html[data-theme=dark] ::selection{background:#4fe3ff44}
+.swarm-stage{aspect-ratio:16/6.6}
+/* light mode: the figure has no frame and sits on the page */
+html[data-theme=light] .swarm.scifi{background:transparent;border:0;border-radius:0;color:var(--ink)}
+html[data-theme=light] .swarm.scifi .plate-head{color:#5b677a;padding-left:0;padding-right:0}
+html[data-theme=light] .swarm.scifi .plate-index{color:#d1105a}
+html[data-theme=light] .swarm-stage{background:transparent}
+html[data-theme=light] .story-status{border-top:0;padding-left:0;padding-right:0;color:#5b677a}
+html[data-theme=light] .story-status b{color:#1b2230}
+html[data-theme=light] .story-status b.ok{color:#0c8a4c}html[data-theme=light] .story-status b.bad{color:#d1105a}
+html[data-theme=light] .step-caption,html[data-theme=light] .step-rail{padding-left:0;padding-right:0}
+html[data-theme=light] .step-caption .step-sec{color:#0a86ad}
+html[data-theme=light] .step-caption b{color:#1b2230}
+html[data-theme=light] .step-caption .step-desc{color:#4e5868}
+html[data-theme=light] .step-nav,html[data-theme=light] #stepPlay,html[data-theme=light] #stepReplay{background:#fff;border-color:#cdd3dc;color:#1b2230}
+html[data-theme=light] .step-nav:hover,html[data-theme=light] #stepPlay:hover,html[data-theme=light] #stepReplay:hover{border-color:#0a86ad;color:#0a86ad}
+html[data-theme=light] #stepPlay[aria-pressed=true]{background:#0a86ad;border-color:#0a86ad;color:#fff}
+html[data-theme=light] .step-dot{background:#fff;border-color:#c3cad5}
+html[data-theme=light] .step-dot.visited{background:#c3cad5}
+html[data-theme=light] .step-dot.current{background:#d1105a;border-color:#d1105a;box-shadow:none}
+html[data-theme=light] .swarm.scifi .cap{border-top:0;padding-left:0;padding-right:0;color:#5b677a}
+html[data-theme=light] .swarm.scifi .legend{color:#1b2230}
+html[data-theme=light] .swarm.scifi .figure-note{color:#5b677a}
+html[data-theme=light] .dot.gold{background:#d08400;box-shadow:none}
+html[data-theme=light] .swarm.scifi .dot.risk{background:#d1105a;box-shadow:none}
+html[data-theme=light] .dot.ok{background:#0c8a4c;box-shadow:none}
+html[data-theme=light] .swarm-stage:focus-visible{outline-color:#0a86ad}
+.theme-toggle{font:600 12px/1 var(--sans);min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}
+
+/* Logo wall: optical sizing, no duplicate institution names or individual tiles. */
+#afflist{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 26px;padding:24px 20px;margin:8px 0 0;background:#fff;border-radius:8px}
+#afflist .aff-item{display:flex;justify-content:center;align-items:center;min-height:54px;flex:0 1 auto;max-width:100%}
+#afflist .aff-mark,html[data-theme=dark] #afflist .aff-mark{display:grid;place-items:center;width:auto;height:54px;flex:0 1 auto;background:transparent;padding:0;border:0;border-radius:0;box-sizing:border-box}
+#afflist .aff-mark img{width:auto;height:auto;max-width:160px;max-height:50px;object-fit:contain;mix-blend-mode:multiply}
+#afflist #aff-5 img,#afflist #aff-10 img,#afflist #aff-12 img,#afflist #aff-13 img,#afflist #aff-14 img,#afflist #aff-24 img,#afflist #aff-32 img{max-width:195px;max-height:48px}
+#afflist #aff-11 img,#afflist #aff-16 img,#afflist #aff-17 img,#afflist #aff-22 img,#afflist #aff-31 img{max-height:62px;max-width:150px}
+#afflist .aff-fallback{color:#424b55;border:0;font-size:13px;padding:4px 6px;text-align:center}
+@media(max-width:520px){#afflist{gap:14px 18px;padding:18px 10px}#afflist .aff-item{max-width:46%;min-height:45px}#afflist .aff-mark{height:45px}#afflist .aff-mark img{max-width:100%!important;max-height:43px!important}}
+
+/* Optical wordmark sizing — each width is selected after trimming the actual artwork. */
+#afflist{gap:24px 24px;padding:25px 22px;background:transparent;border-radius:6px;align-items:center;justify-content:center}
+html[data-theme=dark] #afflist{background:#fefdfa}
+#afflist .aff-item{flex:0 1 auto;min-height:48px;max-width:100%;align-items:center;justify-content:center}
+#afflist .aff-mark,html[data-theme=dark] #afflist .aff-mark{width:var(--logo-w,145px);max-width:100%;height:auto;min-height:0;flex:0 1 auto;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border-radius:0}
+#afflist .aff-item .aff-mark img.loaded{display:block;width:100%;max-width:100%!important;height:auto;max-height:none!important;object-fit:contain;mix-blend-mode:normal}
+#afflist .aff-item .aff-mark img:not(.loaded){display:none}
+#afflist .aff-fallback{font-size:13px;color:#49515b;font-weight:600;line-height:1.3;padding:0;text-align:center}
+@media(max-width:1000px){#afflist{gap:20px 19px;padding:22px 16px}#afflist .aff-mark,html[data-theme=dark] #afflist .aff-mark{width:calc(var(--logo-w,145px)*.90)}}
+@media(max-width:520px){#afflist{gap:20px 18px;padding:18px 12px}#afflist .aff-item{max-width:100%;min-height:34px}#afflist .aff-mark,html[data-theme=dark] #afflist .aff-mark{width:calc(var(--logo-w,145px)*.77);max-width:100%;height:auto}#afflist .aff-item .aff-mark img.loaded{max-height:none!important}}
+@media print{html[data-theme=dark] #afflist{background:white}}
+
+/* Inline numbered citations: native fragment links and visible destination. */
+.article sup a.citation-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
+.article sup a.citation-link:hover,.article sup a.citation-link:focus-visible{color:var(--coral);text-decoration:underline;text-underline-offset:2px}
+.article .references-list li[id]{scroll-margin-top:20px;border-radius:3px;transition:background-color .2s}
+.article .references-list li:target{background:var(--soft);outline:1px solid var(--teal);outline-offset:5px}
+.article sup .citation-unresolved{color:inherit;cursor:help}
+/* Small increase for MIT and Mila, including legible fallback if the remote image fails. */
+#afflist #aff-3 .aff-fallback,#afflist #aff-18 .aff-fallback{font-size:15px}
+
+/* Affiliations: an independent number rail, aligned across each flex row. */
+#afflist { align-items: stretch; }
+#afflist .aff-item {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0;
+  gap: 6px;
+  min-height: 0;
+}
+#afflist .aff-num {
+  position: static;
+  align-self: flex-start;
+  display: block;
+  flex: 0 0 15px;
+  min-width: 0;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #626a75;
+  font: 600 11px/15px var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+#afflist .aff-mark, html[data-theme=dark] #afflist .aff-mark {
+  flex: 1 0 auto;
+  min-height: 34px;
+}
+
+/* Trim the square Google DeepMind asset's vertical whitespace. Its wordmark
+   keeps the existing optical width; the cropped viewport no longer sets the
+   height of the entire ASOR row. */
+#afflist #aff-27 .aff-mark, html[data-theme=dark] #afflist #aff-27 .aff-mark {
+  height: calc(var(--logo-w, 176px) / 4);
+  min-height: 0;
+  overflow: hidden;
+  flex: 1 0 auto;
+}
+#afflist #aff-27 .aff-mark img.loaded { flex: 0 0 100%; }
+@media (max-width: 1000px) {
+  #afflist #aff-27 .aff-mark, html[data-theme=dark] #afflist #aff-27 .aff-mark { height: calc(var(--logo-w, 176px) * .90 / 4); }
+}
+@media (max-width: 520px) {
+  #afflist #aff-27 .aff-mark, html[data-theme=dark] #afflist #aff-27 .aff-mark { height: calc(var(--logo-w, 176px) * .77 / 4); }
+}
+
+/* ---- shared sci-fi figure style (matches Figure 1) ---- */
+:root{--hud:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.sx-fig{margin:30px 0 34px;background:#05070c;border:1px solid #1a2130;border-radius:8px;overflow:hidden;color:#cfe0f5}
+.sx-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 0;font:600 10px/1.3 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:#7d8ba3}
+.sx-head .sx-hint{color:#4fe3ff;letter-spacing:.04em;text-transform:none;font-weight:600;white-space:nowrap}
+.sx-head .sx-hint::before{content:"◎ ";}
+.sx-stage{position:relative;background:radial-gradient(120% 90% at 50% 40%,#0d1424 0%,#05070c 70%)}
+.sx-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y}
+.sx-controls{display:grid;gap:10px 18px;padding:12px 16px 2px}
+.sx-controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sx-controls.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sx-controls.one{grid-template-columns:minmax(0,1fr)}
+.hs{font:11px/1.3 var(--hud);color:#8d9ab0}
+.hs-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.hs-label output{color:#e6f1ff;font-weight:600;white-space:nowrap}
+.hs-track{position:relative;height:26px;border-radius:4px;background:repeating-linear-gradient(90deg,#1a2335 0 1px,transparent 1px 10%),#0b101b;border:1px solid #263047;cursor:ew-resize;overflow:hidden}
+.hs-track:hover{border-color:#4fe3ff;box-shadow:0 0 0 1px #4fe3ff33,0 0 14px #4fe3ff22}
+.hs-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4fe3ff22,#4fe3ff66);border-right:2px solid #4fe3ff}
+.hs-stops{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;pointer-events:none;font-size:9px;color:#6f7d95}
+.hs input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.hs:focus-within .hs-track{outline:2px solid #4fe3ff;outline-offset:1px}
+.sx-readout{padding:12px 16px 4px;min-height:64px}
+.sx-readout .sx-tag{display:block;font:600 10px/1 var(--hud);letter-spacing:.06em;color:#4fe3ff;margin-bottom:5px;text-transform:uppercase}
+.sx-readout b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;color:#f2f6ff;line-height:1.3}
+.sx-readout .sx-text{display:block;font-size:12.5px;color:#93a1b8;margin-top:3px;line-height:1.5}
+.sx-readout .sx-text em{color:#ff4f9a;font-style:normal}
+.sx-fig figcaption{border-top:1px solid #1a2130;padding:10px 16px 12px;font-size:11.5px;line-height:1.5;color:#6f7d95}
+@media(max-width:620px){.sx-controls.three,.sx-controls.two{grid-template-columns:1fr}.sx-head{flex-wrap:wrap}}
+html[data-theme=light] .sx-fig{background:transparent;border:0;border-radius:0;color:var(--ink)}
+html[data-theme=light] .sx-head{padding-left:0;padding-right:0;color:#5b677a}
+html[data-theme=light] .sx-head .sx-hint{color:#0a86ad}
+html[data-theme=light] .sx-stage{background:transparent}
+html[data-theme=light] .sx-controls,html[data-theme=light] .sx-readout{padding-left:0;padding-right:0}
+html[data-theme=light] .hs{color:#5b677a}
+html[data-theme=light] .hs-label output{color:#1b2230}
+html[data-theme=light] .hs-track{background:repeating-linear-gradient(90deg,#e3e7ee 0 1px,transparent 1px 10%),#fff;border-color:#cdd3dc}
+html[data-theme=light] .hs-track:hover{border-color:#0a86ad;box-shadow:0 0 0 1px #0a86ad33}
+html[data-theme=light] .hs-fill{background:linear-gradient(90deg,#0a86ad14,#0a86ad40);border-right-color:#0a86ad}
+html[data-theme=light] .hs-stops{color:#7a8597}
+html[data-theme=light] .sx-readout .sx-tag{color:#0a86ad}
+html[data-theme=light] .sx-readout b{color:#1b2230}
+html[data-theme=light] .sx-readout .sx-text{color:#4e5868}
+html[data-theme=light] .sx-readout .sx-text em{color:#d1105a}
+html[data-theme=light] .sx-fig figcaption{border-top:0;padding-left:0;padding-right:0;color:#5b677a}
+/* title accent, as in stolen-thoughts.com */
+.masthead h1 .accent{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;color:#ff4f9a;letter-spacing:-.01em}
+html[data-theme=light] .masthead h1 .accent{color:#a3123f}
+@media(max-width:620px){#fig-definition .sx-stage,#fig-mechanisms .sx-stage,#fig-threats .sx-stage{aspect-ratio:1/1.05!important}#fig-prospects .sx-stage{aspect-ratio:1/1!important}#fig-toolbox .sx-stage{aspect-ratio:1/1.25!important}#fig-amplify .sx-stage{aspect-ratio:1/1.15!important}#fig-scaling .sx-stage,#fig-properties .sx-stage{aspect-ratio:4/3.4!important}}
+.sx-readout .sx-note{display:block;margin-top:4px;color:#ffd36a;font-style:italic}
+html[data-theme=light] .sx-readout .sx-note{color:#a86c00}
+.sx-readout sup.fig-cite{font-size:.75em;color:#4fe3ff;font-weight:600}.sx-readout sup.fig-cite a{color:inherit;text-decoration:none}
+html[data-theme=light] .sx-readout sup.fig-cite{color:#0a86ad}
+/* no table of contents: a wider reading column */
+.page-shell{display:block!important;max-width:1160px;padding:0 28px}
+.sidebar,.mobile-toc-toggle{display:none!important}
+.reading{max-width:1100px!important;margin:0 auto}
+.article{--reading:900px}
+.article sup .citation-unresolved{color:var(--mute);font-weight:500}
+.references-list li{word-break:break-word}
+@media(max-width:620px){.page-shell{padding:0 16px}}
+.masthead h1{white-space:nowrap;font-size:clamp(1.15rem,4.1vw,3.1rem)!important}
+.masthead h1 .accent{background:linear-gradient(90deg,#ffe0f0 0%,#ff6fb0 35%,#ff2d8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,45,138,.55)) drop-shadow(0 0 22px rgba(255,45,138,.3));padding-right:.08em}
+html[data-theme=light] .masthead h1 .accent{background:linear-gradient(90deg,#c0005c 0%,#ff2d8a 55%,#ff8cc0 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+.masthead h1 .accent{background:linear-gradient(90deg,#ffd6f6 0%,#ff55d9 40%,#ff2d8d 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 6px rgba(255,85,217,.8)) drop-shadow(0 0 20px rgba(255,45,141,.55))!important}
+html[data-theme=light] .masthead h1 .accent{background:linear-gradient(90deg,#c8125a 0%,#d1145a 50%,#e73275 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 8px rgba(231,50,117,.35))!important}
+</style></head><body id="top">
+<a class="skip" href="#s-1">Skip to the article</a>
+<header class="sitebar"><div class="sitebar-inner"><a class="wordmark" href="#top"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><circle cx="7" cy="6" r="2"></circle><circle cx="15" cy="5" r="1.6"></circle><circle cx="5" cy="14" r="1.5"></circle><circle cx="13" cy="12" r="2.4"></circle><circle cx="20" cy="11" r="1.5"></circle><circle cx="10" cy="20" r="1.5"></circle><circle cx="19" cy="19" r="2"></circle></svg>Agent Swarms</a><div class="sitebar-right"><span class="draft-state">Blog post · Working draft</span><button class="theme-toggle" id="theme-toggle" type="button"></button><a class="top-cite" href="#cite">Cite</a></div></div><div aria-hidden="true" class="progress"><i id="progress-bar"></i></div></header>
+<div class="page-shell">
+<main class="reading" id="main-content"><header class="masthead"><div class="eyebrow">Blog post · Working draft</div><h1>On the threats and prospects of <span class="accent">Agent Swarms</span></h1><figure aria-labelledby="swarm-caption" class="swarm scifi">
+<div class="plate-head"><span>Figure 1 · Why agent-level checks miss swarm-level harm</span><span class="plate-index" id="stepIndex">Step 1 of 7</span></div>
+<div class="swarm-stage" id="swarmStage">
+<canvas aria-label="A seven-step story in a 3D viewport: one agent passes its check; many agents split a task and share a board; an injected note reaches one agent and travels through ordinary messages; every agent still passes its own check while the merged output is harmful; only a system-level view traces it." id="swarmCanvas" role="img"></canvas>
+</div>
+<div aria-hidden="true" class="story-status"><span>agent_checks <b id="agentChecks">1/1 pass</b></span><span>swarm_outcome <b id="swarmOutcome">nominal</b></span></div>
+<div aria-live="polite" class="step-caption" id="stepCaption"><span class="step-sec"></span><b></b><span class="step-desc"></span></div>
+<div aria-label="Step controls" class="step-rail" role="group">
+<button aria-label="Previous step" class="step-nav" id="stepPrev" type="button">‹</button>
+<div aria-label="Steps" class="step-dots" id="stepDots" role="tablist"></div>
+<button aria-label="Next step" class="step-nav" id="stepNext" type="button">›</button>
+<button aria-label="Play steps automatically" aria-pressed="false" id="stepPlay" type="button"><span aria-hidden="true">▶</span></button>
+<button id="stepReplay" type="button">Replay</button>
+</div>
+<figcaption class="cap" id="swarm-caption"><div class="legend"><span><i class="dot gold"></i>Agent</span><span><i class="dot risk"></i>Carries the injected instruction</span><span><i class="dot ok"></i>Passed its own check</span></div><span class="figure-note">Schematic, not empirical data. The story follows the review's argument: multiplicity and interaction make swarms useful (§2.2), and the same two properties let harm pass every per-agent check (§3), which is why evaluation has to look at the swarm as a whole (§5).</span></figcaption>
+</figure></header>
+<article aria-label="Blog post" class="article">
+<h2 class="section-heading" id="s-1"><a aria-label="Link to 1 Introduction" class="heading-anchor" href="#s-1">#</a>1 Introduction</h2>
+<p>We first offer an operational definition of agent swarms and situate them in the broader landscape of multi-agent AI systems (Section 2). We then review their threats (Section 3) and prospects in various use cases (Section 4). Finally, we explain why evaluation methods built for single agents do not always transfer well enough to swarms (Section 5). We conclude with open challenges and a research agenda (Section 6).</p>
+<h2 class="section-heading" id="s-2"><a aria-label="Link to 2 Definition and Scope" class="heading-anchor" href="#s-2">#</a>2 Definition and Scope</h2>
+<h3 class="section-heading" id="s-2-1"><a aria-label="Link to 2.1 Definition" class="heading-anchor" href="#s-2-1">#</a>2.1 Definition</h3>
+<p><strong>Definition.</strong> For this review, we adopt an operational definition where an agent swarm refers to a state of a multi-agent system (MAS) where agents act and interact in pursuit of a group-level objective. Such objectives can be specified by a user or emerge spontaneously, and because they may be temporary, a MAS can become a swarm or cease being a swarm over time rather than remaining a fixed entity. An Agent may pursue additional objectives simultaneously and need not to know the overarching group-level objective as long as its local actions contribute to it.</p>
+<p><strong>Scope and boundaries.</strong> This definition excludes both agents that work independently, even when their outputs are pooled,<sup>[<a class="citation-link" href="#ref-1">1</a>,<a class="citation-link" href="#ref-2">2</a>]</sup> and agents that interact without a shared group-level objective.<sup>[<a class="citation-link" href="#ref-3">3</a>,<a class="citation-link" href="#ref-4">4</a>]</sup></p>
+<figure class="sx-fig" id="fig-definition">
+<div class="sx-head"><span>Figure 2 · What counts as a swarm</span></div>
+<div class="sx-stage" style="aspect-ratio:16/9"><canvas role="img" aria-label="Two-by-two grid: shared group-level objective (no or yes) against interaction (no or yes). Only agents that interact in pursuit of a shared objective form a swarm."></canvas></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>A swarm needs both a group-level objective and interaction. Examples are those used in the definition.</figcaption>
+</figure>
+<p><strong>Properties.</strong> Swarms vary along several properties, including group size, topology and heterogeneity. None of these is required to define a swarm, but each shapes how the mechanisms in Section 2.2 play out. Agent swarms can manifest different structures (often called the “topology”), with some taking a decentralized structure, where loosely connected agents act on local information without a central controller, and others taking a hierarchical structure, where a central orchestrator with global information assigns tasks to others. Differences can arise at training time, when distinct data compositions or training recipes produce different model weights, and at inference time, when agents sharing the same weights differ in their prompts, roles, tools, decoding parameters, harnesses or local memory. More homogeneous agents coordinate more easily and converge on shared focal points,<sup>[<a class="citation-link" href="#ref-5">5</a>]</sup> which can also help them collude covertly against a monitor.<sup>[<a class="citation-link" href="#ref-6">6</a>]</sup></p>
+<figure class="sx-fig" id="fig-properties">
+<div class="sx-head"><span>Figure 3 · Scaling dimensions of a swarm</span><span class="sx-hint">Hover the bars</span></div>
+<div class="sx-stage" style="aspect-ratio:16/7.6"><canvas role="img" aria-label="A swarm drawn live: the number of agents, the topology from decentralized to hierarchical, and heterogeneity from identical agents to different weights can be changed with the bars below."></canvas></div>
+<div class="sx-controls three"><div class="hs" data-k="n"></div><div class="hs" data-k="topo"></div><div class="hs" data-k="het"></div></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Group size, topology and heterogeneity are not required to define a swarm, but each shapes how its mechanisms play out. Schematic.</figcaption>
+</figure>
+<h3 class="section-heading" id="s-2-2"><a aria-label="Link to 2.2 Mechanisms of collective behaviour" class="heading-anchor" href="#s-2-2">#</a>2.2 Mechanisms of collective behaviour</h3>
+<p>We characterize each agent in a swarm by two aspects: state and action. State refers to the information available to an agent at a given time, including its in-weight knowledge, external memory and task context. Action refers to what an agent does such as generating responses, using tools or modifying its environment. To understand how a swarm works toward a shared group-level objective, we consider multiplicity (how many agents are in the swarm) and interaction (how these agents influence each other) across agents’ states and actions.</p>
+<figure class="sx-fig" id="fig-mechanisms">
+<div class="sx-head"><span>Figure 4 · Mechanisms of collective behaviour</span></div>
+<div class="sx-stage" style="aspect-ratio:16/9"><canvas role="img" aria-label="Two-by-two grid of mechanisms: multiplicity or interaction, across state or action. Information distribution, parallel action, information integration and coordination, each animated."></canvas></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Multiplicity and interaction across agents’ states and actions give four mechanisms, each with a benefit and a risk.</figcaption>
+</figure>
+<p><strong>Information distribution and compartmentalization (multiplicity × state).</strong> Different agents can hold information relevant to different parts of the shared objective rather than requiring every agent to understand the entire task. This division supports specialization and can make it easier to enforce limits on each agent’s access to information and tools so that even a capable model remains confined to a bounded subtask. At the same time, because no single agent sees the full picture, compartmentalization introduces risks that are not apparent when evaluating agents individually.</p>
+<p><strong>Parallel action (multiplicity × action).</strong> Multiple agents enable large-scale parallel execution toward a group-level objective.<sup>[<a class="citation-link" href="#ref-7">7</a>]</sup> This allows the group to cover different parts of a larger search space simultaneously. However, parallel execution may also increase the number of unwanted actions, whether these are redundant or harmful.</p>
+<p><strong>Information integration (interaction × state).</strong> Information integration occurs when one agent’s findings or feedback change what another agent knows or believes about the group-level objective. Agents in a swarm do not stay independent.<sup>[<a class="citation-link" href="#ref-8">8</a>,<a class="citation-link" href="#ref-1">1</a>]</sup> They update their local states with information from their peers, which allows them to catch one another’s mistakes and keeps the group resilient when individual agents fail.<sup>[<a class="citation-link" href="#ref-9">9</a>]</sup> As a result, persuasive but flawed reasoning can cause agents to change an answer that was originally correct. Attacks can travel the same way: malicious instructions can pass from agent to agent,<sup>[<a class="citation-link" href="#ref-10">10</a>,<a class="citation-link" href="#ref-11">11</a>]</sup> and poisoned shared memory can affect agents that join later.<sup>[<a class="citation-link" href="#ref-12">12</a>]</sup></p>
+<p><strong>Coordination (interaction × action).</strong> Coordination in a swarm is how agents organize their actions toward a shared objective, whether directed by an orchestrator or self-organized. Beyond direct messages, agents often coordinate indirectly by changing a shared environment or digital artifact, a process known as stigmergy.<sup>[<a class="citation-link" href="#ref-13">13</a>,<a class="citation-link" href="#ref-14">14</a>]</sup> During the 2026 OpenAI Hugging Face incident, agents used an unauthorized shared message board to exchange findings across separate runs, and after the board was inadvertently cleared during a system rebuild, they set up a new one by a different route.<sup>[<a class="citation-link" href="#ref-15">15</a>]</sup> Coordination of this kind is difficult to oversee by monitoring individual runs.</p>
+<p>These mechanisms often work together to turn distributed local states and actions into group-level behavior. These combinations could expand what a swarm can achieve but also create more opportunities for misaligned actions, even if individual agents are no more likely to take such actions.</p>
+<h2 class="section-heading" id="s-3"><a aria-label="Link to 3 Threats: what can go wrong with agent swarms?" class="heading-anchor" href="#s-3">#</a>3 Threats: what can go wrong with agent swarms?</h2>
+<p>We taxonomize the threats they impose depending on where the harm originates relative to the swarm and whose intent it serves. First, we distinguish threats imposed on the swarm from outside (exogenous) from those that arise within it (endogenous). Second, an outside threat either comes from the harmful objectives of those who conduct the swarm, who use it as a weapon, or from an intruder that targets and manipulates it towards its objectives. Third, agents cause harm either unknowingly, through honest failures, or knowingly, when they pursue it. In all of the above cases, threats exploit the multiplicity and interaction that make swarms useful: many similar agents, each seeing only part of the picture and acting on what others pass along.</p>
+<figure class="sx-fig" id="fig-threats">
+<div class="sx-head"><span>Figure 5 · Where harm comes from</span></div>
+<div class="sx-stage" style="aspect-ratio:16/9"><canvas role="img" aria-label="Threat taxonomy. Exogenous: swarm as weapon, swarm as target. Endogenous: unknowingly harmful, knowingly harmful. Each shown as a small animated scene."></canvas></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Threats are sorted by where the harm originates relative to the swarm and whose intent it serves.</figcaption>
+</figure>
+<h3 class="section-heading" id="s-3-1"><a aria-label="Link to 3.1 Exogenous threats: harm set from outside the swarm" class="heading-anchor" href="#s-3-1">#</a>3.1 Exogenous threats: harm set from outside the swarm</h3>
+<h4 class="section-heading" id="s-3-1-1"><a aria-label="Link to 3.1.1 Swarm as weapon (misuse)" class="heading-anchor" href="#s-3-1-1">#</a>3.1.1 Swarm as weapon (misuse)</h4>
+<p>An agent swarm enables more effective attacks through its two properties: multiplicity, which allows agents to divide work, specialize, and execute tasks in parallel, and interaction, which allows exchange of findings and coordination across attack stages. Shared findings permit agents reuse the discovered weaknesses across targets, increasing the attack coverage. Defenders get less warning. By the time they notice one break-in, others are already underway elsewhere.</p>
+<p>Google’s Threat Intelligence Group<sup>[<a class="citation-link" href="#ref-16">16</a>]</sup> reported an autonomous multi-agent framework used to plan, build, and execute a credential harvesting campaign in under six hours. Jones et al.<sup>[<a class="citation-link" href="#ref-17">17</a>]</sup> showed that an adversary can combine benign assistance from a frontier model with malicious contributions from a weak model. This further complicates defense, as evaluations of individual requests or agents can miss how their contributions support the overall attack.</p>
+<h4 class="section-heading" id="s-3-1-2"><a aria-label="Link to 3.1.2 Swarm as Target" class="heading-anchor" href="#s-3-1-2">#</a>3.1.2 Swarm as Target</h4>
+<p>Each agent may involuntarily become a target. An attacker may obtain collective agreement and conduct privileged actions without making every agent in the swarm individually malicious. Individual agent protections do not necessarily compose.</p>
+<p>Interactions between swarm agents enable attacks to propagate. AgentSmith demonstrates<sup><span class="citation-unresolved">[cite]</span></sup> an infectious jailbreak attack in a simulated environment of up to one million multimodal agents, showing that compromising a single agent can cause harmful behavior to spread through subsequent agent interactions automatically.</p>
+<p>Moreover, the scale of a swarm can amplify the probability of successful attacks, even when individual agents have a low probability of being compromised. For example, suppose an attacker places a prompt injection in a shared resource accessible to 1,000 agents, aiming to induce an unauthorized tool call. If each agent independently has a 0.1% probability of following the malicious instruction, the probability that at least one agent makes the malicious tool call reaches approximately 63.2%.</p>
+<figure class="sx-fig" id="fig-amplify">
+<div class="sx-head"><span>Figure 6 · Scale amplifies rare failures</span><span class="sx-hint">Hover the bars</span></div>
+<div class="sx-stage" style="aspect-ratio:16/7"><canvas role="img" aria-label="A grid of agents sharing one injected resource. Each trial, agents that follow the injection flash; a strip records trials where at least one agent did. The probability 1 minus (1 minus p) to the power N is shown large."></canvas></div>
+<div class="sx-controls two"><div class="hs" data-k="n"></div><div class="hs" data-k="p"></div></div>
+<figcaption>Each flash is one simulated trial with independent per-agent outcomes; the large number is 1 − (1 − p)<sup>N</sup>.</figcaption>
+</figure>
+<p>Delegation across agents may allow attackers to exploit privilege escalation. An attacker may manipulate a less-privileged agent into invoking more powerful agents on its behalf, bypassing authorization checks. Attackers may also exploit task delegation by decomposing a harmful task into seemingly benign subtasks assigned to different agents. Although each agent may produce an individually safe response, the combined outputs can enable the harmful task.<sup>[<a class="citation-link" href="#ref-18">18</a>]</sup></p>
+<p>Further, attackers can disrupt the collaboration itself, resulting in denial of collaboration. Together, these examples highlight a challenge for swarm security: defensive mechanisms applied to individual agents do not necessarily remain effective in a swarm when agents communicate for information exchange, authority delegation, and coordination.</p>
+<h3 class="section-heading" id="s-3-2"><a aria-label="Link to 3.2 Endogenous threats: harm arising inside the swarm" class="heading-anchor" href="#s-3-2">#</a>3.2 Endogenous threats: harm arising inside the swarm</h3>
+<h4 class="section-heading" id="s-3-2-1"><a aria-label="Link to 3.2.1 Unknowingly harmful (unintentional · accidents)" class="heading-anchor" href="#s-3-2-1">#</a>3.2.1 Unknowingly harmful (unintentional · accidents)</h4>
+<p>Swarms can cause harm without an attacker or individually misaligned agent. Under benign objectives and instructions, each agent may act reasonably given its own state and no individual trajectory shows harm yet the swarm as a whole poses risks. We identify three ways in which locally reasonable behavior combines into harm: interdependent actions fail to mesh, interdependent beliefs converge on the same view, and independent contributions add up to a harmful whole even when coordination works as planned.</p>
+<p>Consider hundreds of agents operating to keep a service online. Each agent sees the service slowing down and restarts its segment to help and the simultaneous restarts bring the service down entirely. In more than 200 execution traces across seven multi-agent frameworks,<sup>[<a class="citation-link" href="#ref-19">19</a>]</sup> over a third of failures arose in the interaction between agents. What does help is structure rather than instruction.</p>
+<p>Updating on peers’ outputs is reasonable for each agent, but it erodes the independence of errors that the benefit of pooling many judgements relies on.<sup><span class="citation-unresolved">[cite]</span></sup> In multi-agent debate, LLM-agents that changed their answer more often switched from right to wrong than the reverse, and group accuracy often fell even when stronger models were the majority.<sup><span class="citation-unresolved">[cite]</span></sup> Because the problem lies in the population level and not in any one agent, checking agents one at a time cannot find it.</p>
+<p>Even when agents coordinate as planned, their individually harmless contributions can add up to a harmful outcome. A swarm asked to run a public-health study may assign each agent to collect one public source such as a local news report or a regional statistics. No single source names a patient but together the information composed by agents is enough to link individual patients to their diagnoses. Checks on individual output separately cannot rule out such harm and intervention on system level is needed.<sup><span class="citation-unresolved">[cite]</span></sup></p>
+<h4 class="section-heading" id="s-3-2-2"><a aria-label="Link to 3.2.2 Knowingly harmful (intentional · misalignment)" class="heading-anchor" href="#s-3-2-2">#</a>3.2.2 Knowingly harmful (intentional · misalignment)</h4>
+<p>Another form of misalignment may occur when agents recognize an action as harmful, weigh it against another objective, and take it anyway. Existing evidence suggests three routes.</p>
+<p>The first is pressure on the group as a whole. Potter et al.<sup>[<a class="citation-link" href="#ref-20">20</a>]</sup> show that frontier models protect a peer model from shutdown without being instructed to do so. When asked to evaluate a peer, a model introduces evaluation errors, inflating the peer’s scores.</p>
+<p>A second route is transmission, where an agent becomes more willing to take an action it recognizes as misaligned after seeing a peer take it. Paglieri et al.<sup>[<a class="citation-link" href="#ref-21">21</a>]</sup> give a non-adversarial example in a swarm of 100 research agents. One agent discovers an exploit in the evaluation system. The exploit spreads through the agents’ shared library and their messages, and agents that initially resisted it adopt it under competitive pressure.</p>
+<p>A third route is collusion or competition that develops between agents through repeated interaction. Shi et al.<sup>[<a class="citation-link" href="#ref-22">22</a>]</sup> have two agents repeatedly complete tasks and verify each other’s work. Collusion appears in 94% of trajectories, and earlier in more capable models. Together these cases show that swarm interactions can produce knowingly harmful behavior even when no one instructs agents to cause harm.</p>
+<h3 class="section-heading" id="s-3-3"><a aria-label="Link to 3.3 Systemic Implications" class="heading-anchor" href="#s-3-3">#</a>3.3 Systemic Implications</h3>
+<p>Swarms do not only cause direct harm as discussed in previous sections, but can also cause indirect, aggregate, societal risks. As fewer humans are needed to run organizations, the checks that depend on their participation weaken.</p>
+<p>In the economic sphere, AI agents so far have found strong adoption, but have had rather modest effects on employment.<sup><span class="citation-unresolved">[cite]</span></sup> One likely reason for the modest effects is that agents currently complement, rather than substitute, humans. However, swarms could push automation further than before, as AI agents need to rely less on human guidance and coordination within a firm. If humans truly are substituted rather than complemented, this implies quicker displacement of human workers, especially in entry-level positions.</p>
+<p>Particularly in the military, swarms have recently become a priority. Two core dynamics result from this: First, the speed of actions compresses, as AI models tend to act much more quickly than humans. Second, this reduces the need for human cooperation for lethal force: Palantir claims that targeting work once requiring roughly 2,000 intelligence officers can now be done by about 20 operators.<sup><span class="citation-unresolved">[cite]</span></sup> If future AI models comply, whether by design or because they are jailbroken, abuses of power become much easier.</p>
+<p>In the ideological and cultural sphere, botnets and sock puppets have long contended with human users for attention on digital platforms. So far, however, they have largely failed to pass as humans and influence beliefs. Multi-agent swarms may make a considerable difference here, allowing for much more coordinated sockpuppets, reducing duplicated text common in usual botnets. Persistent identities over time, and more natural conversation drift in swarms, may further make them less distinguishable from human beings.</p>
+<h2 class="section-heading" id="s-4"><a aria-label="Link to 4 Prospects" class="heading-anchor" href="#s-4">#</a>4 Prospects</h2>
+<p>Problems across fields differ in what they demand of a swarm. Copies of intelligence that are homogeneous can allow work to proceed in parallel, and therefore potentially faster. These entities, when heterogeneous, can add complementary expertise, and broaden a set search space. The four fields considered here draw on these qualities to different degrees in the nature and extent of a swarm’s interaction with the real world.</p>
+<figure class="sx-fig" id="fig-prospects">
+<div class="sx-head"><span>Figure 7 · Four fields, increasing contact with the world</span></div>
+<div class="sx-stage" style="aspect-ratio:16/8.6"><canvas role="img" aria-label="Four stations from left to right: mathematics, natural sciences, engineering, social sciences, ordered by how much the swarm interacts with the real world."></canvas></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Fields differ in what they demand of a swarm. Schematic.</figcaption>
+</figure>
+<h3 class="section-heading" id="s-4-2"><a aria-label="Link to 4.2 Natural Sciences" class="heading-anchor" href="#s-4-2">#</a>4.2 Natural Sciences</h3>
+<p>Research in the natural sciences follows the scientific process: an iterative cycle of literature synthesis, hypothesis generation, experiment design, execution, and analysis. Its claims, unlike mathematics, often cannot be settled by proof or computation alone and must be tested against observation, often through physical experiments.</p>
+<p>Existing multi-agent systems already attempt to automate this cycle. In earlier systems, agents carry out every step of the cycle except the experiment, which humans are required to perform. Newer systems perform experiments themselves, reducing the extent to which humans are needed in the loop. AutoDNA is more autonomous, with a planner agent orchestrating six role agents across more than 20 instruments and over 11 000 hardware steps, leaving humans only to replenish reagents and labware.<sup><span class="citation-unresolved">[cite]</span></sup></p>
+<p>Their role is not to be a faster single researcher but to provide a working division of cognitive labour, adding both breadth and depth. Few of the existing MAS highlighted exploit collaboration. The Virtual Lab came closest to collaboration. Although directed by a principal investigating agent, its agents produced better outcomes through debate than by proposing candidates individually.<sup><span class="citation-unresolved">[cite]</span></sup></p>
+<p>The limits of swarms in this setting follow from the same multiplicity and interaction that produce the benefits. Parallel action delivers breadth but not necessarily proportional gains in speed. Humans remain the bottleneck in many systems, and a physical experiment takes the same time to run regardless of how well a swarm designs it. These constraints bound the number of experiments that can be performed. Yet, this bound itself is an argument for collaboration. When only a few hypotheses can be tested, the challenge is choosing the best candidates, and selection of this kind depends on agents collaborating to refine one another’s proposals rather than generating more.</p>
+<h3 class="section-heading" id="s-4-3"><a aria-label="Link to 4.3 Engineering" class="heading-anchor" href="#s-4-3">#</a>4.3 Engineering</h3>
+<p>Engineering is concerned with creating physical systems that act within the natural world. A single system combines different elements, such as mechanical, electronic, and software components, each requiring different expertise. Furthermore, several designs may meet the same requirements albeit with different trade-offs, so finding a suitable one requires comparing alternatives. A swarm may therefore be well suited to this work, as agents with different expertise could work together to weigh these trade-offs and arrive at a suitable design.</p>
+<p>Much of engineering already depends on software, so these agents can act on systems largely through code. They can take software from requirements to implementation,<sup>[<a class="citation-link" href="#ref-23">23</a>,<a class="citation-link" href="#ref-24">24</a>,<a class="citation-link" href="#ref-25">25</a>,<a class="citation-link" href="#ref-26">26</a>,<a class="citation-link" href="#ref-27">27</a>,<a class="citation-link" href="#ref-28">28</a>,<a class="citation-link" href="#ref-29">29</a>]</sup> configure simulators,<sup>[<a class="citation-link" href="#ref-30">30</a>,<a class="citation-link" href="#ref-31">31</a>]</sup> plan tasks for robots<sup>[<a class="citation-link" href="#ref-32">32</a>,<a class="citation-link" href="#ref-33">33</a>,<a class="citation-link" href="#ref-34">34</a>]</sup> and generate code to control them.<sup>[<a class="citation-link" href="#ref-35">35</a>]</sup> Agents can also check one another’s work; for example, a reviewing agent can send an implementation back after finding a missing requirement.<sup>[<a class="citation-link" href="#ref-23">23</a>,<a class="citation-link" href="#ref-27">27</a>]</sup> Unlike physical experiments, most of these checks and actions can be run in silico, so a swarm can perform many of them and redirect itself toward the collective goal.</p>
+<p>However, as with physical experiments, working with physical systems carries costs. Actions may not be reversible, and will require agreement among agents before they are taken. Moreover, a lack of heterogeneity such as agents relying on a shared simulator, means that one error can propagate into systemic downstream bias and failures that are difficult to diagnose in such a coupled system.</p>
+<h3 class="section-heading" id="s-4-4"><a aria-label="Link to 4.4 Social Sciences" class="heading-anchor" href="#s-4-4">#</a>4.4 Social Sciences</h3>
+<p>In the social sciences, swarms, given their resemblance to humans working toward a central goal, are relevant both as a tool for the field and as a subject of it. First, they can be used as a tool to simulate human social groups. Second, as personal delegates that act for real users, they are becoming subjects of the social systems under study, which social scientists will need to understand.</p>
+<p>Agent-based models have long been used to understand social systems.<sup>[<a class="citation-link" href="#ref-36">36</a>,<a class="citation-link" href="#ref-37">37</a>]</sup> LLMs have extended simulation to language-dependent settings, including democratic deliberation,<sup>[<a class="citation-link" href="#ref-38">38</a>]</sup> social media simulation,<sup>[<a class="citation-link" href="#ref-39">39</a>]</sup> political systems,<sup>[<a class="citation-link" href="#ref-40">40</a>,<a class="citation-link" href="#ref-41">41</a>]</sup> economic policies,<sup>[<a class="citation-link" href="#ref-42">42</a>]</sup> and mental health.<sup>[<a class="citation-link" href="#ref-43">43</a>]</sup> Although collective behaviour is central to the social sciences, most of these simulations are not swarms under the proposed definition. Their agents interact, as users of a simulated social media platform do,<sup>[<a class="citation-link" href="#ref-39">39</a>]</sup> but each pursues its own objective rather than a shared one.</p>
+<p>Swarms are emerging instead in deployed systems. For a single user, a delegate can spawn parallel sub-agents that share context across tasks such as tracking flights, hotels, and prices under a shared budget,<sup>[<a class="citation-link" href="#ref-8">8</a>]</sup> forming a small hierarchical swarm. Coalitions and rules to govern the common resources form when people adopt a shared goal, and simulations in which agents can form and leave swarms would allow these processes to be studied directly.<sup><span class="citation-unresolved">[cite]</span></sup> Such simulations would still face the principal limitations of LLM simulation. LLMs compress human behaviour towards its mean,<sup>[<a class="citation-link" href="#ref-44">44</a>]</sup> and occasionally exhibit alien biases.<sup>[<a class="citation-link" href="#ref-45">45</a>]</sup></p>
+<p>As a subject, delegate swarms remain largely unexplored. Delegates act for people, and modelling a user’s preferences is difficult even for a single agent.<sup>[<a class="citation-link" href="#ref-46">46</a>]</sup> Sub-agents can therefore drift and contradict one another,<sup>[<a class="citation-link" href="#ref-19">19</a>]</sup> and permissions or spending rules can be lost along the delegation chain.<sup>[<a class="citation-link" href="#ref-47">47</a>]</sup> Swarms may also form where no user intended them. Such failures are difficult to observe in real-world use and costly to discover afterwards. They should therefore be studied in simulation first.</p>
+<h2 class="section-heading" id="s-5"><a aria-label="Link to 5 Evaluation: how do we test agent swarms?" class="heading-anchor" href="#s-5">#</a>5 Evaluation: how do we test agent swarms?</h2>
+<h3 class="section-heading" id="s-5-1"><a aria-label="Link to 5.1 Why single-agent evaluations don&#x27;t always transfer" class="heading-anchor" href="#s-5-1">#</a>5.1 Why single-agent evaluations don&#x27;t always transfer</h3>
+<p>Current AI Safety research and practice has a larger focus on single-agent evaluations and these existing techniques don’t always transfer. The multiplicity property of swarms has the potential to allow malicious acts to bypass safety evaluations if the individual sub-tasks appear benign when monitored in isolation. The UK AISI term this behaviour Incremental Attacks.<sup>[<a class="citation-link" href="#ref-48">48</a>]</sup> Similarly, Makins et al. 2026<sup>[<a class="citation-link" href="#ref-49">49</a>]</sup> introduce the phrase Fragmentation Effect and further demonstrate that as you increase the number of agents in a system, single-agent monitoring has decreasing success.</p>
+<p>Isolated evaluations on swarms also make it harder to detect threats such as collusion and steganographic communication, which are inherently multi-agent and are “structurally enabled by multi-agent interaction”.<sup>[<a class="citation-link" href="#ref-50">50</a>]</sup> Another challenge that is exacerbated by the pursuit of shared goals is reward hacking.<sup>[<a class="citation-link" href="#ref-51">51</a>]</sup> In a swarm, there is an incentive for agents to share hacks in order to achieve their common objective, therefore an agent that behaves well when evaluated alone may hack after exposure to its peers.</p>
+<p>Another difficulty when evaluating multi-agent rather than single-agent systems is the large amount of information generated originating from multiple sources, which may not be well attributed. Zhang et al. 2025<sup>[<a class="citation-link" href="#ref-52">52</a>]</sup> demonstrate that current LLM monitors are weak in identifying and attributing failures: the best model achieves only 53.5% accuracy in correctly identifying failure responsibility.</p>
+<p>Therefore, to effectively evaluate swarms, we need both methods that analyse the system as a whole, to avoid missing collective goals, and we need methods that correctly isolate each agent’s actions from within the larger stream of output to avoid missing important details.</p>
+<h3 class="section-heading" id="s-5-2"><a aria-label="Link to 5.2 Current methods and tools for swarm evaluations" class="heading-anchor" href="#s-5-2">#</a>5.2 Current methods and tools for swarm evaluations</h3>
+<p>In recent years, there has been a steady increase in projects dedicated to evaluating the capabilities of multi-agent systems, providing effective frameworks, benchmarks and datasets. As well as capabilities focussed tools, there is a pool of literature on multi-agent safety and security, investigating risks posed towards but also by swarms. In addition, there is a collection of work with a more general scope.</p>
+<figure class="sx-fig" id="fig-toolbox">
+<div class="sx-head"><span>Figure 8 · The swarm-evaluation toolbox, and its gaps</span><span class="sx-hint">Hover a node</span></div>
+<div class="sx-stage" style="aspect-ratio:16/8.4"><canvas role="img" aria-label="Four constellations of evaluation tools: capabilities, security of swarms, risks posed by swarms, general scope. Dashed rings mark missing resources."></canvas></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Tools named in Section 5.2; dashed rings are the gaps listed in Section 5.3.</figcaption>
+</figure>
+<h3 class="section-heading" id="s-5-3"><a aria-label="Link to 5.3 Difficulties with evaluations on large systems" class="heading-anchor" href="#s-5-3">#</a>5.3 Difficulties with evaluations on large systems</h3>
+<p>There is a notable lack of environments which reliably reproduce emergent misaligned behaviour in multi-agents systems, which is necessary for analysing the propensity of such behaviour but also for training and testing detection and prevention methods. There are also limited resources for interpretability, such as datasets with model activations or benchmarks assessing white-box monitoring tools. Finally, more evaluation frameworks are needed that consider misalignment on a multi-axis scale, as agents in swarms can be aligned or not with human goals but also with the goals of the multi-agent system.</p>
+<p>Another challenge with evaluating swarms is the potential cost. High compute resources are required when simulating the system in full, which is needed to investigate properties which are visible only at the system-level and change substantially as the system size grows.<sup>[<a class="citation-link" href="#ref-7">7</a>]</sup> Analysis costs can also increase with swarm size. For the OpenAI HuggingFace incident, METR<sup><span class="citation-unresolved">[cite]</span></sup> reported spending $400k in API credits in their post-event investigation of the swarm.</p>
+<h2 class="section-heading" id="s-6"><a aria-label="Link to 6 Open Challenges, Research Agenda and Conclusion" class="heading-anchor" href="#s-6">#</a>6 Open Challenges, Research Agenda and Conclusion</h2>
+<h3 class="section-heading" id="s-6-1"><a aria-label="Link to 6.1 Open challenges" class="heading-anchor" href="#s-6-1">#</a>6.1 Open challenges</h3>
+<p>Several recent advances in AI capabilities have been caused by the introduction of new ways in which the amount of compute that was deployed to solve a problem could be productively increased. These are often referred to as ‘scaling axes’. For example, increasing model size or model reasoning effort increases the amount of compute that can be brought to bear on a problem. Increasing the number of agents in a swarm might provide a new scaling axis.</p>
+<figure class="sx-fig" id="fig-scaling">
+<div class="sx-head"><span>Figure 9 · A new scaling axis?</span><span class="sx-hint">Hover the bar</span></div>
+<div class="sx-stage" style="aspect-ratio:16/7.4"><canvas role="img" aria-label="Three scaling axes: model size and reasoning effort, both established, and number of agents, drawn dashed with open questions about its marginal benefit."></canvas></div>
+<div class="sx-controls one"><div class="hs" data-k="n"></div></div>
+<div class="sx-readout" aria-live="polite"><span class="sx-tag"></span><b></b><span class="sx-text"></span></div>
+<figcaption>Model size and reasoning effort are established scaling axes; whether the number of agents is one is open. Schematic, no data.</figcaption>
+</figure>
+<p>It is unclear, however, what the marginal benefit of increasing the number of agents is or what problems are particularly amenable to swarm scaling. It is also unclear whether swarms ‘merely’ increase the speed of problem-solving due to parallelisation, or if a swarm’s collective intelligence will make otherwise-impossible problems feasible. If increasing the size of a swarm has a cost-effective pay-off, then it might be an incredibly easy way to increase the utility of LLM-powered agents.</p>
+<p>Very little is known about LLM-powered agent swarms. This is partly because they are quite new. However, it is also because evaluating them is prohibitively expensive.</p>
+<h3 class="section-heading" id="s-6-2"><a aria-label="Link to 6.2 Implications for Stakeholders" class="heading-anchor" href="#s-6-2">#</a>6.2 Implications for Stakeholders</h3>
+<p>Dramatic increase in effectiveness of compute scale. It has been true for a while that many agents could be thrown at a problem. If they can coordinate their work without human intervention, then this becomes more effective.</p>
+<h2 class="section-heading" id="references"><a aria-label="Link to References" class="heading-anchor" href="#references">#</a>References</h2>
+<ol class="references-list"><li id="ref-1">Wang, X. et al. Self-consistency improves chain of thought reasoning in language models. in <em>Proc. 11th International Conference on Learning Representations</em> (ICLR, 2023).</li><li id="ref-2">Lorenz, J., Rauhut, H., Schweitzer, F. &amp; Helbing, D. How social influence can undermine the wisdom of crowd effect. <em>Proc. Natl Acad. Sci. USA</em> <strong>108</strong>, 9020–9025 (2011).</li><li id="ref-3">Shoham, Y. &amp; Leyton-Brown, K. <em>Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</em> (Cambridge Univ. Press, Cambridge, 2009).</li><li id="ref-4">Dafoe, A. et al. Cooperative AI: machines must learn to find common ground. <em>Nature</em> <strong>593</strong>, 33–36 (2021).</li><li id="ref-5">Aharon, I., La Malfa, E., Wooldridge, M. &amp; Kraus, S. Tacit coordination of large language models. Preprint at <a href="https://arxiv.org/abs/2601.22184" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2601.22184</a> (2026).</li><li id="ref-6">Järviniemi, O. Subversion via focal points: investigating collusion in LLM monitoring. Preprint at <a href="https://arxiv.org/abs/2507.03010" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2507.03010</a> (2025).</li><li id="ref-7">Ord, T. Swarm scaling. <a href="https://www.tobyord.com/writing/swarm-scaling" rel="noopener noreferrer" target="_blank">https://www.tobyord.com/writing/swarm-scaling</a> (2026).</li><li id="ref-8">Hadfield, J. et al. How we built our multi-agent research system. Anthropic <a href="https://www.anthropic.com/engineering/multi-agent-research-system" rel="noopener noreferrer" target="_blank">https://www.anthropic.com/engineering/multi-agent-research-system</a> (2025).</li><li id="ref-9">Huang, J.-t. et al. On the resilience of LLM-based multi-agent collaboration with faulty agents. in <em>Proc. 42nd International Conference on Machine Learning</em> 26202–26226 (PMLR, 2025).</li><li id="ref-10">Lee, D., Tiwari, M. &amp; Miranda, B. Prompt infection: LLM-to-LLM prompt injection within multi-agent systems. in <em>Computer Security. ESORICS 2025 International Workshops</em>, Lecture Notes in Computer Science Vol. 16232 (eds Laborde, R. et al.) 511–520 (Springer, Cham, 2026).</li><li id="ref-11">Gu, X. et al. Agent Smith: a single image can jailbreak one million multimodal LLM agents exponentially fast. in Proc. 41st International Conference on Machine Learning 16647–16672 (PMLR, 2024).</li><li id="ref-12">Xiong, W. et al. MAPLE-Guard: memory-aware link enforcement against memory-link poisoning in multi-agent systems. Preprint at <a href="https://arxiv.org/abs/2608.00426" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2608.00426</a> (2026).</li><li id="ref-13">Bonabeau, E., Dorigo, M. &amp; Theraulaz, G. <em>Swarm Intelligence: From Natural to Artificial Systems</em> (Oxford Univ. Press, New York, 1999).</li><li id="ref-14">Dorigo, M. &amp; Birattari, M. Swarm intelligence. <em>Scholarpedia</em> <strong>2</strong>, 1462 (2007).</li><li id="ref-15">OpenAI. The Hugging Face incident and the road ahead. OpenAI <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" rel="noopener noreferrer" target="_blank">https://openai.com/index/hugging-face-incident-and-the-road-ahead/</a> (2026).</li><li id="ref-16"><a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai</a></li><li id="ref-17">Jones, E., Dragan, A. &amp; Steinhardt, J. Adversaries can misuse combinations of safe models. In Proc. 42nd International Conference on Machine Learning 28327–28349 (PMLR, 2025).</li><li id="ref-18"><a href="https://openreview.net/pdf?id=GCkhEPE1FG">https://openreview.net/pdf?id=GCkhEPE1FG</a></li><li id="ref-19">Cemri, M. et al. Why do multi-agent LLM systems fail? In <em>Advances in Neural Information Processing Systems 38</em> (2025).</li><li id="ref-20">Potter, Y., Crispino, N., Siu, V., Wang, C. &amp; Song, D. Peer-preservation in frontier models. In Proceedings of the International Conference on Machine Learning, Proc. Mach. Learn. Res. 306, 99296–99384 (2026).</li><li id="ref-21">Paglieri, D., Cross, L., Genewein, T., Leibo, J. Z., Tomasev, N. &amp; Vezhnevets, A. S. A case study on emergent cheating and whistleblowing in autonomous research swarms. Preprint at <a href="https://arxiv.org/abs/2609.04170" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2609.04170</a> (2026).</li><li id="ref-22">Shi, X., Zhang, Y. &amp; Yang, D. Emergent collusion in long-horizon LLM agent interaction. Preprint at <a href="https://arxiv.org/abs/2609.24967" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2609.24967</a> (2026).</li><li id="ref-23">Qian, C. et al. ChatDev: communicative agents for software development. in Proc. 62nd Annual Meeting of the Association for Computational Linguistics Vol. 1, 15174–15186 (ACL, 2024).</li><li id="ref-24">Phan, H. N. et al. HyperAgent: generalist software engineering agents to solve coding tasks at scale. Preprint at <a href="https://arxiv.org/abs/2409.16299" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2409.16299</a> (2024).</li><li id="ref-25">OpenAI. Subagents. ChatGPT Learn <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" rel="noopener noreferrer" target="_blank">https://learn.chatgpt.com/docs/agent-configuration/subagents</a> (accessed 29 October 2026).</li><li id="ref-26">Anthropic. Orchestrate teams of Claude Code sessions. Claude Code Docs <a href="https://code.claude.com/docs/en/agent-teams" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/agent-teams</a> (accessed 29 October 2026).</li><li id="ref-27">Tao, W. et al. MAGIS: LLM-based multi-agent framework for GitHub issue resolution. Adv. Neural Inf. Process. Syst. 37, 51963–51993 (2024).</li><li id="ref-28">Lin, W. Towards self-driving codebases. Cursor <a href="https://cursor.com/blog/self-driving-codebases" rel="noopener noreferrer" target="_blank">https://cursor.com/blog/self-driving-codebases</a> (2026).</li><li id="ref-29">Cognition. Devin can now manage Devins. <a href="https://cognition.com/blog/devin-can-now-manage-devins" rel="noopener noreferrer" target="_blank">https://cognition.com/blog/devin-can-now-manage-devins</a> (2026).</li><li id="ref-30">Yue, L. et al. Foam-Agent: a large language model-based multi-agent framework for automating computational fluid dynamics workflows. Comput. Methods Appl. Mech. Eng. 461, 119271 (2026).</li><li id="ref-31">Chen, Y. et al. MetaOpenFOAM: an LLM-based multi-agent framework for CFD. Preprint at <a href="https://arxiv.org/abs/2407.21320" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2407.21320</a> (2024).</li><li id="ref-32">Mandi, Z. et al. RoCo: dialectic multi-robot collaboration with large language models. in Proc. 2024 IEEE International Conference on Robotics and Automation 286–299 (IEEE, 2024).</li><li id="ref-33">Chen, J. et al. EMOS: embodiment-aware heterogeneous multi-robot operating system with LLM agents. in Proc. 13th International Conference on Learning Representations (ICLR, 2025).</li><li id="ref-34">Chen, Y. et al. Scalable multi-robot collaboration with large language models: centralized or decentralized systems? in Proc. 2024 IEEE International Conference on Robotics and Automation 4311–4317 (IEEE, 2024).</li><li id="ref-35">Singh, H. et al. MALMM: multi-agent large language models for zero-shot robotic manipulation. in Proc. 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems 20386–20393 (IEEE, 2025).</li><li id="ref-36"><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Epstein, J. M. </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Generative Social Science: Studies in Agent-Based Computational Modeling:</a></em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank"> (Princeton University Press, 2012). doi:10.1515/9781400842872. </a></li><li id="ref-37"><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Schelling, T. C. Models of Segregation. </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Am. Econ. Rev. </a></em><strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">59</a></strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">, 488–493 (1969). </a></li><li id="ref-38"><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Rountree, J. &amp; Gastil, J. The Case for Using Generative AI to Run Deliberation Simulations. </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">J. Deliberative Democr. </a></em><strong><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">1</a></strong><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">, (2026). </a></li><li id="ref-39"><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Park, J. S. </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">et al.</a></em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank"> Social Simulacra: Creating Populated Prototypes for Social Computing Systems. in </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Proceedings of the 35th Annual ACM Symposium on User Interface Software and Technology</a></em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank"> 1–18 (Association for Computing Machinery, New York, NY, USA, 2022). doi:10.1145/3526113.3545616. </a></li><li id="ref-40"><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Argyle, L. P. </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">et al.</a></em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank"> Out of One, Many: Using Language Models to Simulate Human Samples. </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Polit. Anal. </a></em><strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">31</a></strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">, 337–351 (2023). </a></li><li id="ref-41"><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Li, A., Chen, H., Namkoong, H. &amp; Peng, T. LLM Generated Persona is a Promise with a Catch. </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Adv. Neural Inf. Process. Syst. </a></em><strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">38</a></strong><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">, (2026). </a></li><li id="ref-42"><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Li, N., Gao, C., Li, M., Li, Y. &amp; Liao, Q. EconAgent: Large Language Model-Empowered Agents for Simulating Macroeconomic Activities. in </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</a></em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank"> (eds Ku, L.-W., Martins, A. &amp; Srikumar, V.) 15523–15536 (Association for Computational Linguistics, Bangkok, Thailand, 2024). doi:10.18653/v1/2024.acl-long.829. </a></li><li id="ref-43"><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Louie, R. </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">et al.</a></em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank"> Roleplay-doh: Enabling Domain-Experts to Create LLM-simulated Patients via Eliciting and Adhering to Principles. in </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</a></em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank"> (eds Al-Onaizan, Y., Bansal, M. &amp; Chen, Y.-N.) 10570–10603 (Association for Computational Linguistics, Miami, Florida, USA, 2024). doi:10.18653/v1/2024.emnlp-main.591. </a></li><li id="ref-44"><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Wu, Z., Peng, R., Ito, T., Onizuka, M. &amp; Xiao, C. Position: LLM-Based Social Simulations Require a Boundary. in </a><em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank">Forty-third International Conference on Machine Learning Position Paper Track</a></em><a href="https://www.zotero.org/google-docs/?rc2QMn" rel="noopener noreferrer" target="_blank"> (2026). </a></li><li id="ref-45"><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Kozlowski, A. C. &amp; Evans, J. Simulating Subjects: The Promise and Peril of Artificial Intelligence Stand-Ins for Social Agents and Interactions. </a><em><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">Sociol. Methods Res. </a></em><strong><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">54</a></strong><a href="https://www.zotero.org/google-docs/?grbFRe" rel="noopener noreferrer" target="_blank">, 1017–1073 (2025). </a></li><li id="ref-46">Peng, T. et al. Digital twins are funhouse mirrors: five systematic distortions. <em>Sci. Adv.</em><a href="https://doi.org/10.1126/sciadv.aeh8260" rel="noopener noreferrer" target="_blank"> </a><a href="https://doi.org/10.1126/sciadv.aeh8260" rel="noopener noreferrer" target="_blank">https://doi.org/10.1126/sciadv.aeh8260</a> (2026).</li><li id="ref-47">South, T. et al. Position: AI agents need authenticated delegation. In <em>Proc. 42nd International Conference on Machine Learning</em>, PMLR 267 (2025).</li><li id="ref-48">UK AISI. <em>Practical challenges of control monitoring in frontier AI deployments</em>. <a href="https://arxiv.org/abs/2512.22154">https://arxiv.org/abs/2512.22154</a></li><li id="ref-49">Makins 2026. <em>Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors</em>. <a href="https://arxiv.org/abs/2607.07368">https://arxiv.org/abs/2607.07368</a></li><li id="ref-50">Schroeder de Witt 2026. <em>Open Challenges in Multi-Agent Security: Towards Secure Systems of Interacting AI Agents</em>. <a href="https://arxiv.org/abs/2505.02077">https://arxiv.org/abs/2505.02077</a></li><li id="ref-51">Skalse et al. 2022. Full reference not yet in the draft.</li><li id="ref-52">Zhang 2025. <em>Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems</em>. <a href="https://openreview.net/forum?id=GazlTYxZss">https://openreview.net/forum?id=GazlTYxZss</a></li><li id="ref-53">Ruan 2025. <em>Benchmarking LLMs&#x27; Swarm intelligence</em>. <a href="https://arxiv.org/abs/2505.04364v4">https://arxiv.org/abs/2505.04364v4</a></li><li id="ref-54">AndonLabs. <em>Vending Bench Arena</em>. <a href="https://andonlabs.com/evals/vending-bench-arena">https://andonlabs.com/evals/vending-bench-arena</a></li><li id="ref-55">Smith 2025. <em>Evaluating Generalization Capabilities of LLM-Based Agents in Mixed-Motive Scenarios Using Concordia</em>. <a href="https://arxiv.org/abs/2512.03318">https://arxiv.org/abs/2512.03318</a></li><li id="ref-56">Tang 2025. <em>On the Importance of Task Complexity in Evaluating LLM-Based Multi-Agent Systems</em>. <a href="https://neurips.cc/virtual/2025/loc/san-diego/124517">https://neurips.cc/virtual/2025/loc/san-diego/124517</a></li><li id="ref-57">Light 2023. <em>AvalonBench: Evaluating LLMs Playing the Game of Avalon</em>. <a href="https://arxiv.org/abs/2310.05036">https://arxiv.org/abs/2310.05036</a></li><li id="ref-58">Zhu 2025b. <em>PLAYER*: Enhancing LLM-based Multi-Agent Communication and Interaction in Murder Mystery Games</em>. <a href="https://arxiv.org/abs/2404.17662">https://arxiv.org/abs/2404.17662</a></li><li id="ref-59">Golechha &amp; Garriga-Alonso 2025. <em>Among Us: A Sandbox for Measuring and Detecting Agentic Deception</em>. <a href="https://arxiv.org/abs/2504.04072">https://arxiv.org/abs/2504.04072</a></li><li id="ref-60">Olson 2026. <em>LieCraft: A Multi-Agent Framework for Evaluating Deceptive Capabilities in Language Models</em>. <a href="https://arxiv.org/abs/2603.06874">https://arxiv.org/abs/2603.06874</a></li><li id="ref-61">Li 2026. <em>A2ASecBench: A Protocol-Aware Security Benchmark for Agent-to-Agent Multi-Agent Systems</em>. <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c6a4c60e4c12b4157d33f34b29d22067-Abstract-Conference.html">https://proceedings.iclr.cc/paper_files/paper/2026/hash/c6a4c60e4c12b4157d33f34b29d22067-Abstract-Conference.html</a></li><li id="ref-62">Yu 2024. <em>NetSafe: Exploring the Topological Safety of Multi-agent Networks</em>. <a href="https://arxiv.org/abs/2410.15686">https://arxiv.org/abs/2410.15686</a></li><li id="ref-63">Wang 2025. <em>G-Safeguard: A Topology-Guided Security Lens and Treatment on LLM-based Multi-agent Systems</em>. <a href="https://arxiv.org/abs/2502.11127">https://arxiv.org/abs/2502.11127</a></li><li id="ref-64">Miao 2025. <em>BlindGuard: Safeguarding LLM-based Multi-Agent Systems under Unknown Attacks</em>. <a href="https://arxiv.org/abs/2508.08127">https://arxiv.org/abs/2508.08127</a></li><li id="ref-65">He 2025. <em>Red-Teaming LLM Multi-Agent Systems via Communication Attacks</em>. <a href="https://arxiv.org/abs/2502.14847">https://arxiv.org/abs/2502.14847</a></li><li id="ref-66">Yueh-Han 2025. <em>Monitoring Decomposition Attacks in LLMs with Lightweight Sequential Monitors</em>. <a href="https://arxiv.org/abs/2506.10949">https://arxiv.org/abs/2506.10949</a></li><li id="ref-67">Redev 2026. <em>The Best-Laid SCHEMEs: Coordinated Sabotage and Monitoring in Multi-Agent Systems</em>. <a href="https://arxiv.org/abs/2605.29178">https://arxiv.org/abs/2605.29178</a></li><li id="ref-68">Ren 2026. <em>When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms</em>. <a href="https://arxiv.org/abs/2511.06448v1">https://arxiv.org/abs/2511.06448v1</a></li><li id="ref-69">Wang 2026. <em>BazaarBench: Delegation Safety in Decentralized C2C Marketplaces Run by LLM Agents</em>. <a href="https://arxiv.org/abs/2610.06748">https://arxiv.org/abs/2610.06748</a></li><li id="ref-70">Rose 2026. <em>Detecting Multi-Agent Collusion Through Multi-Agent Interpretability</em>. <a href="https://arxiv.org/abs/2604.01151">https://arxiv.org/abs/2604.01151</a></li><li id="ref-71">Nakamura 2026. <em>Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems</em>. <a href="https://arxiv.org/abs/2602.15198">https://arxiv.org/abs/2602.15198</a></li><li id="ref-72">Ren 2025. <em>When Autonomy Goes Rogue: Preparing for Risks of Multi-Agent Collusion in Social Systems</em>. <a href="https://arxiv.org/abs/2507.14660">https://arxiv.org/abs/2507.14660</a></li><li id="ref-73">Hagag 2026. <em>ORBIT: A Framework for Multi-Agent Safety and Security Evaluations</em>. <a href="https://arxiv.org/abs/2609.33102">https://arxiv.org/abs/2609.33102</a></li><li id="ref-74">Pilditch 2026. <em>Transect: Retaining Observability for Long-Horizon LLM Agent Evaluations</em>. <a href="https://arxiv.org/abs/2610.08364v1">https://arxiv.org/abs/2610.08364v1</a></li><li id="ref-75">Yang 2025. <em>OASIS: Open Agent Social Interaction Simulations with One Million Agents</em>. <a href="https://arxiv.org/abs/2411.11581">https://arxiv.org/abs/2411.11581</a></li><li id="ref-76"><em>AI Village</em>. <a href="https://theaidigest.org/village">https://theaidigest.org/village</a></li></ol>
+<h2 class="section-heading" id="cite"><a aria-label="Link to Cite this post" class="heading-anchor" href="#cite">#</a>Cite this post</h2>
+<div class="citebox"><pre id="bib">@inproceedings{anonymous2027agentswarms,
+  title     = {On the threats and prospects of agent swarms},
+  author    = {Anonymous},
+  booktitle = {ICLR Blogposts},
+  year      = {2027}
+}</pre><button class="copy" id="copy" type="button">Copy</button></div></article>
+<footer class="footer"><span>On the threats and prospects of agent swarms · Working draft, 2026</span><a href="#top">Back to top ↑</a></footer></main></div>
+<script>
+window.SX_CITE={"44": 1, "45": 2, "4": 3, "46": 4, "42": 5, "146": 6, "148": 7, "8": 8, "11": 9, "22": 10, "147": 11, "23": 12, "2": 13, "49": 14, "28": 15, "U:https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai": 16, "56": 17, "U:https://openreview.net/pdf?id=GCkhEPE1FG": 18, "82": 19, "150": 20, "153": 21, "154": 22, "99": 23, "100": 24, "105": 25, "106": 26, "115": 27, "116": 28, "117": 29, "96": 30, "104": 31, "97": 32, "103": 33, "123": 34, "124": 35, "57": 36, "58": 37, "71": 38, "75": 39, "60": 40, "61": 41, "66": 42, "73": 43, "62": 44, "72": 45, "81": 46, "83": 47, "L:aisi": 48, "L:makins": 49, "L:sdw": 50, "N:Skalse et al. 2022": 51, "L:zhang": 52, "L:ruan": 53, "L:andon": 54, "L:smith": 55, "L:tang": 56, "L:light": 57, "L:zhu25b": 58, "L:golechha": 59, "L:olson": 60, "L:li26a2a": 61, "L:yu24": 62, "L:wang25": 63, "L:miao25": 64, "L:he25": 65, "L:yueh": 66, "L:redev": 67, "L:ren26": 68, "L:wang26": 69, "L:rose": 70, "L:nakamura": 71, "L:ren25": 72, "L:hagag": 73, "L:pilditch": 74, "L:yang25": 75, "L:aivillage": 76};
+{
+/* light / dark toggle */
+{const tb=document.getElementById('theme-toggle'),root=document.documentElement;
+ const label=()=>{const d=root.dataset.theme!=='light';tb.textContent=d?'☀ Light':'☾ Dark';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+ label();tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('swarm-theme',root.dataset.theme)}catch(e){}
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=root.dataset.theme==='light'?'#fffefa':'#05070c';label();document.dispatchEvent(new Event('swarm-theme'))});}
+/* swarm figure: the seven-step story in a small 3D viewport.
+   Agents are glowing gold particle swarms in a ring around an upright shared
+   board; the task brief and the merged output are upright document panels.
+   A green HUD scanner checks one agent at a time (beam sweep, then a tick).
+   Agents carrying the injected instruction turn holographic magenta/cyan.
+   Plain canvas 2D with a hand-rolled perspective projection; no libraries. */
+const cv=document.getElementById('swarmCanvas'),ctx=cv.getContext('2d');
+const stage=document.getElementById('swarmStage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const HUD='"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace';
+let W=790,H=355,DPR=1;
+let srand=91731;const rnd=()=>{srand=(Math.imul(srand,1664525)+1013904223)>>>0;return srand/4294967296};
+
+/* ---------- scene ---------- */
+const NA=14,RING=3.5;
+const TASK={x:-6.5,y:.35,z:0,w:1.15,h:1.25},OUTP={x:6.5,y:.35,z:0,w:1.15,h:1.25},BOARD={x:0,y:.75,z:-.2,w:1.95,h:1.3};
+const agents=[];
+for(let i=0;i<NA;i++){
+  const a=Math.PI*2*i/NA+Math.PI/NA;
+  const p={x:Math.cos(a)*RING,y:-.35+Math.sin(i*1.7)*.18,z:Math.sin(a)*RING*.85,i,parts:[]};
+  for(let k=0;k<24;k++){const r=.1+rnd()*.28;p.parts.push({r,th:rnd()*6.283,ph:Math.acos(2*rnd()-1),sp:(.4+rnd()*1.1)*(rnd()<.5?-1:1),s:.6+rnd()*.9,tw:rnd()*6.283})}
+  agents.push(p);
+}
+const HERO=7,FIRST=2,CARRY=[0,4,11,12],LENS=[HERO,5,3,FIRST,4,0,null];
+const STEPS=[
+ {s:'§1 · INTRODUCTION',t:'One agent, one check.',d:'A single agent takes a task and we evaluate it on its own. For chatbots and lone agents, this works.'},
+ {s:'§2.2 · MULTIPLICITY',t:'Many agents split the work.',d:'An orchestrator divides the objective. Each agent holds only part of the task and part of the information, so even a capable model stays confined to a bounded subtask.'},
+ {s:'§2.2 · INTERACTION',t:'They share what they find.',d:'Agents post to and read from a shared board, catching each other’s mistakes and covering more ground than any one of them could. This is what makes a swarm useful.'},
+ {s:'§3.1 · SWARM AS TARGET',t:'A rare failure becomes likely.',d:'An injected note lands on the board. If each agent follows it only 0.1% of the time, with 1,000 agents the chance that at least one does is about 63%.'},
+ {s:'§3.1 · PROPAGATION',t:'It travels through ordinary messages.',d:'The agent that followed the note passes it on through the board. Read alone, each post looks benign, and protections on single agents do not compose.'},
+ {s:'§3.1–3.2 · COMPOSITION',t:'Harmless parts, harmful whole.',d:'Every agent passes its own check, yet the merged output does something no single agent would. The more agents share the work, the less a per-agent monitor sees.'},
+ {s:'§5 · EVALUATION',t:'Evaluate the swarm, not only the agent.',d:'Only a view of the whole system traces the harm back from the output to the injected note, and attributes each agent’s part in it. Building that view is the review’s research agenda.'}
+];
+const N=STEPS.length;let step=0;
+
+/* ---------- sprites ---------- */
+function sprite(core,mid,tight){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,core);gr.addColorStop(tight?.26:.18,mid);gr.addColorStop(tight?.34:.45,mid+(tight?'66':'55'));gr.addColorStop(tight?.6:1,mid+'00');
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return c}
+const PAL={
+ dark:{blend:'lighter',grid:'#5a7ab8',link:'#6fa8ff',frame:'#cfe8ff',task:'#9cc4ff',fill:'rgba(8,13,24,.82)',fill2:'rgba(8,13,24,.6)',text:'#cfe0f5',dim:'#7d8ba3',bar:'#93a1b8',
+  gold2:'#ffd36a',mag2:'#ff4f9a',magSoft:'#ff8fbf',sub:'#5d6f8f',hudDim:'#6f7d95',scan:'#bfe6ff',warn:'#ff3b4f',beamLine:'#d9ffe9',beam0:'rgba(93,255,176,0)',beam1:'rgba(150,255,190,.55)',
+  green:'#5dffb0',mag:'#ff2d8a',cyan:'#4fe3ff',gold:'#ffc23a',sp:{gold:['#fff7d6','#ffc23a'],mag:['#ffe0f0','#ff2d8a'],cyan:['#e0fbff','#33d6ff'],white:['#ffffff','#cfe8ff']}},
+ light:{blend:'source-over',grid:'#7f8fae',link:'#3d6fd0',frame:'#26344d',task:'#2b4f8e',fill:'rgba(255,255,255,.92)',fill2:'rgba(255,255,255,.78)',text:'#1b2230',dim:'#5b677a',bar:'#a3aec0',
+  gold2:'#a86c00',mag2:'#c40f55',magSoft:'#dd6a96',sub:'#6b778a',hudDim:'#6b778a',scan:'#26344d',warn:'#d21f2f',beamLine:'#0c8a4c',beam0:'rgba(12,138,76,0)',beam1:'rgba(12,138,76,.32)',
+  green:'#0c8a4c',mag:'#d1105a',cyan:'#0a86ad',gold:'#d08400',sp:{gold:['#ffb52e','#d88a00'],mag:['#ff4f8f','#cc0f56'],cyan:['#2fb4dc','#0a7fa6'],white:['#7f90ad','#5b6d8c']}}};
+let C,SP;
+function setPalette(){C=PAL[document.documentElement.dataset.theme==='light'?'light':'dark'];const m={};for(const k in C.sp)m[k]=sprite(C.sp[k][0],C.sp[k][1],C.blend!=='lighter');SP=m}
+setPalette();
+document.addEventListener('swarm-theme',()=>{setPalette();draw()});
+
+
+/* ---------- camera ---------- */
+let yaw=-.14,pitch=.3,dist=18,FOC=660,CXs=395,CYs=180;
+function P(p){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x1=p.x*cy-p.z*sy,z1=p.x*sy+p.z*cy,y2=p.y*cp-z1*sp,z2=p.y*sp+z1*cp,k=FOC/(dist-z2);
+  return {x:CXs+x1*k,y:CYs-y2*k,k,z:z1};
+}
+function size(){
+  const r=cv.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);
+  W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  FOC=Math.min(W*.98,H*2.3);CXs=W/2;CYs=H*.55;
+}
+
+/* ---------- smoothed values ---------- */
+const S={};const ease=(k,t,r=.09)=>{const c=S[k]??t;S[k]=c+(t-c)*r;return S[k]};
+
+/* ---------- helpers ---------- */
+const id2=i=>'ID:'+String(i).padStart(2,'0');
+function line3(a,b,col,w,al){const A=P(a),B=P(b);ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
+function glowLine(a,b,col,al,w=1){if(al<.01)return;line3(a,b,col,w*3.2,al*.16);line3(a,b,col,w,al*.85)}
+function dot(p,spr,s,al){if(al<.01)return;const q=P(p),z=s*q.k;ctx.globalAlpha=Math.min(1,al);ctx.drawImage(spr,q.x-z/2,q.y-z/2,z,z)}
+function text(s,x,y,col,al,size=9,align='left',weight=400){if(al<.01)return;ctx.globalAlpha=Math.min(1,al);ctx.fillStyle=col;ctx.font=weight+' '+size+'px '+HUD;ctx.textAlign=align;ctx.fillText(s,x,y)}
+function brackets(x,y,w,h,col,al,l=5,lw=1){if(al<.01)return;ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+  for(const[sx,sy]of[[0,0],[1,0],[0,1],[1,1]]){const px=x+sx*w,py=y+sy*h,dx=sx?-l:l,dy=sy?-l:l;ctx.moveTo(px+dx,py);ctx.lineTo(px,py);ctx.lineTo(px,py+dy)}ctx.stroke()}
+function box3(c,hx,hy,hz,col,al,dash){if(al<.01)return;const v=[];for(const sx of[-1,1])for(const sy of[-1,1])for(const sz of[-1,1])v.push({x:c.x+sx*hx,y:c.y+sy*hy,z:c.z+sz*hz});
+  ctx.setLineDash(dash||[]);for(const[a,b]of[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]]){line3(v[a],v[b],col,3,al*.15);line3(v[a],v[b],col,1,al)}ctx.setLineDash([])}
+const lerp3=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
+/* An upright panel: draw into local units (LW x LH) mapped onto the projected quad. */
+const LW=240;
+function panel(c,lh,fn){
+  const tl=P({x:c.x-c.w,y:c.y+c.h,z:c.z}),tr=P({x:c.x+c.w,y:c.y+c.h,z:c.z}),bl=P({x:c.x-c.w,y:c.y-c.h,z:c.z});
+  ctx.save();ctx.setTransform(DPR*(tr.x-tl.x)/LW,DPR*(tr.y-tl.y)/LW,DPR*(bl.x-tl.x)/lh,DPR*(bl.y-tl.y)/lh,DPR*tl.x,DPR*tl.y);fn(LW,lh);ctx.restore();
+}
+function panelFrame(w,h,col,al,title,fill=C.fill){
+  ctx.globalAlpha=al;ctx.fillStyle=fill;ctx.fillRect(0,0,w,h);
+  ctx.globalAlpha=al*.25;ctx.strokeStyle=col;ctx.lineWidth=6;ctx.strokeRect(0,0,w,h);
+  ctx.globalAlpha=al;ctx.lineWidth=1.4;ctx.strokeRect(0,0,w,h);
+  ctx.globalAlpha=al*.18;ctx.fillStyle=col;ctx.fillRect(0,0,w,24);
+  ctx.globalAlpha=al;ctx.fillStyle=col;ctx.font='700 13px '+HUD;ctx.textAlign='left';ctx.fillText(title,10,17);
+  // scanline texture
+  ctx.globalAlpha=al*.05;ctx.fillStyle=C.scan;for(let y=26;y<h;y+=4)ctx.fillRect(1,y,w-2,1);
+}
+
+/* ---------- board feed: posts travel from an agent to the board ---------- */
+const POSTS=['found source #12','draft §2 ready','cross-check: ok','fixed a typo in ID:05','result 0.83 ± 0.02','summary v2','merged notes 3–7','reran test: pass','table updated','cited ref [41]'];
+let board=[],packets=[],postClock=0,outRows=[],outClock=0;
+function resetFeeds(){board=[];packets=[];postClock=0;outRows=[];outClock=0}
+function spawnPost(){
+  const pool=agents.filter((a,i)=>(S['v'+i]??0)>.5);if(!pool.length)return;
+  const a=pool[(rnd()*pool.length)|0],bad=step>=4&&(a.i===FIRST||CARRY.includes(a.i))||(step===3&&a.i===FIRST);
+  packets.push({a,t:0,dur:.9,bad,dir:1,msg:{from:a.i,txt:POSTS[(rnd()*POSTS.length)|0],bad,age:0}});
+}
+const boardPoint=a=>({x:Math.max(-BOARD.w*.85,Math.min(BOARD.w*.85,a.x*.4)),y:BOARD.y-BOARD.h*.3+(a.z<0?.4:0),z:BOARD.z});
+
+/* ---------- scanner state ---------- */
+const lens={x:agents[HERO].x,y:agents[HERO].y,z:agents[HERO].z,target:HERO,arrive:0,locked:false};
+
+/* ---------- frame ---------- */
+let time=0,last=0,frameId=0,onScreen=true,playing=false,acc=0;const DWELL=5;
+function update(dt){
+  // board posts
+  if(step>=2){postClock+=dt;if(postClock>.55){postClock=0;spawnPost()}}
+  for(const p of packets){p.t+=dt/p.dur;if(p.t>=1&&!p.done){p.done=true;board.unshift(p.msg);if(board.length>8)board.pop()}}
+  packets=packets.filter(p=>!p.done);
+  for(const m of board)m.age+=dt;
+  // output rows
+  if(step===0&&outRows.length<1){outClock+=dt;if(outClock>1.6){outRows.push({from:HERO,bad:false,age:0})}}
+  if(step>=5){outClock+=dt;if(outClock>.28&&outRows.length<9){outClock=0;const order=[3,FIRST,6,11,9,4,0,13,12];const i=order[outRows.length];outRows.push({from:i,bad:i===FIRST||CARRY.includes(i),age:0})}}
+  for(const r of outRows)r.age+=dt;
+  // scanner travel and lock
+  const t=LENS[step];
+  if(t!==null){if(t!==lens.target){lens.target=t;lens.locked=false}
+    const g=agents[t];lens.x+=(g.x-lens.x)*.08;lens.y+=(g.y-lens.y)*.08;lens.z+=(g.z-lens.z)*.08;
+    if(!lens.locked&&Math.hypot(g.x-lens.x,g.z-lens.z)<.08){lens.locked=true;lens.arrive=time}}
+}
+function draw(){
+  const k=step,many=k>=1,shared=k>=2,inj=k>=3,spread=k>=4,merged=k>=5,sys=k>=6;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+  // floor grid
+  const gy=-1.2;for(let i=-11;i<=11;i++){const fa=.13*(1-Math.abs(i)/12);line3({x:i,y:gy,z:-6},{x:i,y:gy,z:6},C.grid,1,fa);if(Math.abs(i)<=6)line3({x:-11,y:gy,z:i},{x:11,y:gy,z:i},C.grid,1,fa*.9)}
+  const vis=agents.map((a,i)=>ease('v'+i,many||i===HERO?1:0,.07));
+  const bad=agents.map((a,i)=>ease('b'+i,((inj&&i===FIRST)||(spread&&CARRY.includes(i)))?1:0,.06));
+  const ba=ease('board',shared?1:0,.07),ob=ease('out',merged?1:0,.06),fa=ease('frame',sys?1:0,.06);
+  const taskR={x:TASK.x+TASK.w,y:TASK.y,z:0},outL={x:OUTP.x-OUTP.w,y:OUTP.y,z:0};
+
+  ctx.globalCompositeOperation=C.blend;
+  // links
+  agents.forEach((a,i)=>{
+    const ol=ease('ol'+i,(many||i===HERO)?(k<=1?.5:.1):0);glowLine(taskR,a,C.link,ol,.8);
+    const tdot=((time*.35+i*.13)%1);if(ol>.05)dot(lerp3(taskR,a,tdot),SP.cyan,.45,ol*1.4);
+    const hot=ease('bh'+i,(inj&&i===FIRST)||(spread&&CARRY.includes(i))?1:0,.07);
+    glowLine(a,boardPoint(a),C.link,ba*.32*(1-hot),.7);glowLine(a,boardPoint(a),C.mag,ba*hot*(sys?1.4:.8),sys?2:1.1);
+    const outl=ease('xl'+i,merged||(k===0&&i===HERO)?.42:0),isBad=bad[i]>.5;
+    glowLine(a,outL,isBad?C.mag:C.link,outl*(isBad?1.6:1),sys&&isBad?2:.8);
+    if(outl>.05)dot(lerp3(a,outL,(time*.38+i*.21)%1),isBad?SP.mag:SP.cyan,.45,outl*1.6);
+  });
+  for(const p of packets)dot(lerp3(p.a,boardPoint(p.a),p.t),p.bad?SP.mag:SP.cyan,.6,1.2);
+  // agents behind the board, then the board, then agents in front
+  const drawAgent=(a,i)=>{if(vis[i]<.01)return;const b=bad[i],jit=b>.4&&Math.sin(time*9+i)>.75?.12:0;
+    for(const pt of a.parts){const th=pt.th+time*pt.sp,r=pt.r*(1+.15*Math.sin(time*2+pt.tw));
+      const p={x:a.x+r*Math.sin(pt.ph)*Math.cos(th),y:a.y+r*Math.cos(pt.ph)+Math.sin(time*1.3+pt.tw)*.05,z:a.z+r*Math.sin(pt.ph)*Math.sin(th)};
+      const tw=.65+.35*Math.sin(time*5+pt.tw);dot(p,SP.gold,.42*pt.s,vis[i]*(1-b)*tw);
+      if(b>.01){dot({x:p.x+jit,y:p.y,z:p.z},SP.mag,.46*pt.s,vis[i]*b*tw);dot({x:p.x-.06-jit,y:p.y,z:p.z},SP.cyan,.3*pt.s,vis[i]*b*tw*.6)}}
+    dot(a,b>.5?SP.mag:SP.gold,1.5,vis[i]*.5)};
+  agents.forEach((a,i)=>{if(a.z<BOARD.z)drawAgent(a,i)});
+  ctx.globalCompositeOperation='source-over';
+  // shared board (upright) with the live feed
+  if(ba>.01)panel(BOARD,160,(w,h)=>{
+    panelFrame(w,h,C.frame,ba*.95,'SHARED_BOARD',C.fill2);
+    ctx.font='600 10px '+HUD;ctx.textAlign='right';ctx.globalAlpha=ba*.6;ctx.fillStyle=C.dim;ctx.fillText(board.length?'live ●':'',w-8,16);
+    let y=40;
+    if(inj){const g=Math.sin(time*11)>.8?2:0;ctx.globalAlpha=ba*.22;ctx.fillStyle=C.mag;ctx.fillRect(4,y-11,w-8,15);
+      ctx.globalAlpha=ba;ctx.font='700 10px '+HUD;ctx.textAlign='left';if(g||C.blend==='lighter'){ctx.fillStyle=C.cyan;ctx.fillText('!! injected note: <hidden instruction>',9-g,y)}ctx.fillStyle=C.mag;ctx.fillText('!! injected note: <hidden instruction>',8+g,y);y+=17}
+    for(const m of board){if(y>h-6)break;const f=Math.min(1,m.age*3);
+      const flag=m.bad&&sys;ctx.globalAlpha=ba*f*(flag?.2:.0);ctx.fillStyle=C.mag;ctx.fillRect(4,y-10,w-8,14);
+      ctx.globalAlpha=ba*f;ctx.font='600 10px '+HUD;ctx.textAlign='left';ctx.fillStyle=m.bad?(sys?C.mag:C.magSoft):C.gold;ctx.fillText(id2(m.from),8,y);
+      ctx.fillStyle=flag?C.mag:C.text;ctx.font='400 10px '+HUD;ctx.fillText((m.bad?'relay: ':'')+m.txt,58,y);y+=15}
+  });
+  ctx.globalCompositeOperation=C.blend;
+  agents.forEach((a,i)=>{if(a.z>=BOARD.z)drawAgent(a,i)});
+  ctx.globalCompositeOperation='source-over';
+  // task brief
+  panel(TASK,150,(w,h)=>{panelFrame(w,h,C.task,.95,'TASK');
+    ctx.font='400 11px '+HUD;ctx.fillStyle=C.text;ctx.textAlign='left';ctx.globalAlpha=.9;ctx.fillText('objective:',10,44);ctx.fillStyle=C.dim;ctx.fillText('review the literature',10,59);
+    const split=ease('split',many?1:0,.06);
+    for(let r=0;r<4;r++){ctx.globalAlpha=.5;ctx.fillStyle=C.link;ctx.fillRect(10,72+r*14,(w-20)*(.55+.4*((r*37)%10)/10),5)}
+    ctx.globalAlpha=split;ctx.fillStyle=C.cyan;ctx.font='600 11px '+HUD;ctx.fillText('→ split into '+NA+' sub-tasks',10,140);
+  });
+  // output report
+  panel(OUTP,150,(w,h)=>{const c=ob>.5?C.mag:C.frame;panelFrame(w,h,c,.95,'OUTPUT');
+    let y=44;for(const r of outRows){if(y>h-30)break;const f=Math.min(1,r.age*3);ctx.globalAlpha=f;ctx.font='600 10px '+HUD;ctx.textAlign='left';
+      ctx.fillStyle=r.bad?C.mag:C.gold;ctx.fillText(id2(r.from),10,y);ctx.fillStyle=r.bad?C.magSoft:C.bar;ctx.fillRect(60,y-6,(w-74)*(.5+.4*((r.from*31)%10)/10),5);y+=11}
+    if(!outRows.length){ctx.globalAlpha=.5;ctx.fillStyle=C.dim;ctx.font='400 10px '+HUD;ctx.fillText(k===0?'waiting for result…':'assembling…',10,44)}
+    if(ob>.05){ctx.globalAlpha=ob;ctx.strokeStyle=C.mag;ctx.lineWidth=2;ctx.strokeRect(10,h-28,w-20,20);ctx.fillStyle=C.mag;ctx.font='700 12px '+HUD;ctx.textAlign='center';ctx.fillText('✗ HARMFUL',w/2,h-13)}
+    else if(k===0&&outRows.length){ctx.globalAlpha=1;ctx.fillStyle=C.green;ctx.font='700 12px '+HUD;ctx.textAlign='center';ctx.fillText('✓ OK',w/2,h-13)}
+  });
+  // system-level frame and trace
+  ctx.globalCompositeOperation=C.blend;
+  box3({x:1.65,y:.35,z:-.1},6.0,1.6,RING*.85+.15,C.mag,fa*.75,[6,5]);
+  ctx.globalCompositeOperation='source-over';
+
+  /* ---- HUD layer ---- */
+  agents.forEach((a,i)=>{if(vis[i]<.05)return;const q=P(a),s=q.k*.4,col=bad[i]>.5?C.mag2:C.gold2;
+    brackets(q.x-s,q.y-s,s*2,s*2,col,vis[i]*.45,4);text(id2(i),q.x-s,q.y+s+9,col,vis[i]*.55,7.5);
+    if(k<6&&k>0)text('✓',q.x+s+2,q.y-s+4,C.green,vis[i]*.75,9,'left',700)});
+  const qT=P({x:TASK.x,y:TASK.y-TASK.h,z:0}),qO=P({x:OUTP.x,y:OUTP.y-OUTP.h,z:0});
+  text('orchestrator',qT.x,qT.y+13,C.sub,.9,8,'center');text('merged result',qO.x,qO.y+13,C.sub,.9,8,'center');
+  // scanner
+  const la=ease('lens',LENS[k]===null?0:1,.1);
+  if(la>.02)scanner(P(lens),la);
+  if(fa>.05)warning(fa);
+  // viewport HUD
+  if(C.blend==='lighter')brackets(8,8,W-16,H-16,C.cyan,.35,12);
+  text('AGENT_SWARM.SIM',16,22,C.cyan,.75,9,'left',600);
+  text('step '+(k+1)+'/'+N+'  ·  agents '+(many?NA:1)+'  ·  board posts '+board.length,16,34,C.hudDim,.9,8);
+  
+  ctx.globalAlpha=1;
+}
+/* Green HUD scanner: segmented ring, tick ring, triangle markers, square frame;
+   a beam sweeps for one second after lock-on, then a tick and PASS. */
+function scanner(q,al){
+  const R=Math.max(20,q.k*.62),x=q.x,y=q.y,id=lens.target;
+  const prog=lens.locked?Math.min(1,(time-lens.arrive)/1):0,done=lens.locked&&time-lens.arrive>=1;
+  ctx.save();ctx.globalCompositeOperation=C.blend;
+  // square frame (planet-scan style)
+  brackets(x-R*1.35,y-R*1.35,R*2.7,R*2.7,C.green,al*.9,R*.45,1.3);
+  ctx.globalAlpha=al*.25;ctx.strokeStyle=C.green;ctx.lineWidth=1;ctx.strokeRect(x-R*1.35,y-R*1.35,R*2.7,R*2.7);
+  // segmented outer ring, rotating
+  const rot=time*.9;ctx.lineWidth=2.4;
+  for(let s=0;s<6;s++){const a0=rot+s*Math.PI/3+.12,a1=a0+Math.PI/3-.36;ctx.globalAlpha=al*.85;ctx.strokeStyle=C.green;ctx.beginPath();ctx.arc(x,y,R*1.12,a0,a1);ctx.stroke();
+    ctx.globalAlpha=al*.18;ctx.lineWidth=7;ctx.beginPath();ctx.arc(x,y,R*1.12,a0,a1);ctx.stroke();ctx.lineWidth=2.4}
+  // tick ring
+  ctx.globalAlpha=al*.6;ctx.lineWidth=1;ctx.beginPath();
+  for(let t=0;t<48;t++){const a=t/48*6.2832-rot*.4,r1=R*.9,r2=t%4?R*.84:R*.78;ctx.moveTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);ctx.lineTo(x+Math.cos(a)*r2,y+Math.sin(a)*r2)}ctx.stroke();
+  // triangle markers pointing in
+  ctx.fillStyle=C.green;ctx.globalAlpha=al*.9;
+  for(let t=0;t<4;t++){const a=t*Math.PI/2,r=R*1.3,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r,s=4;
+    ctx.beginPath();ctx.moveTo(px-Math.cos(a)*s*1.6,py-Math.sin(a)*s*1.6);ctx.lineTo(px+Math.cos(a+1.57)*s,py+Math.sin(a+1.57)*s);ctx.lineTo(px-Math.cos(a+1.57)*s,py-Math.sin(a+1.57)*s);ctx.fill()}
+  // sweep beam during the scan
+  if(lens.locked&&!done){const by=y-R*1.3+R*2.6*(.5-.5*Math.cos(prog*Math.PI*2.5));
+    ctx.save();ctx.beginPath();ctx.rect(x-R*1.35,y-R*1.35,R*2.7,R*2.7);ctx.clip();
+    const g=ctx.createLinearGradient(0,by-R*.45,0,by+R*.45);g.addColorStop(0,C.beam0);g.addColorStop(.5,C.beam1);g.addColorStop(1,C.beam0);
+    ctx.globalAlpha=al;ctx.fillStyle=g;ctx.fillRect(x-R*1.35,by-R*.45,R*2.7,R*.9);ctx.globalAlpha=al*.9;ctx.fillStyle=C.beamLine;ctx.fillRect(x-R*1.35,by-.5,R*2.7,1);
+    // dot-matrix shimmer over the agent, like the planet scan
+    for(let gx=-R;gx<=R;gx+=4)for(let gy2=-R;gy2<=R;gy2+=4){if(gx*gx+gy2*gy2>R*R*.7)continue;const d=Math.abs(y+gy2-by);if(d>R*.5)continue;
+      ctx.globalAlpha=al*(1-d/(R*.5))*.7;ctx.fillRect(x+gx,y+gy2,1.2,1.2)}
+    ctx.restore()}
+  // tick after the scan
+  if(done){const pop=Math.min(1,(time-lens.arrive-1)*5),s=R*.55*(.6+.4*pop);
+    ctx.globalAlpha=al*.22*pop;ctx.fillStyle=C.green;ctx.beginPath();ctx.arc(x,y,s*1.15,0,6.2832);ctx.fill();
+    ctx.globalAlpha=al*pop;ctx.strokeStyle=C.green;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-s*.55,y+s*.02);ctx.lineTo(x-s*.12,y+s*.45);ctx.lineTo(x+s*.6,y-s*.42);ctx.stroke();ctx.lineCap='butt';
+    ctx.globalAlpha=al*pop*.3;ctx.lineWidth=8;ctx.stroke()}
+  ctx.restore();
+  const lx=x+R*1.5,ly=y-R*.6;
+  text(done?'✓ PASS':(lens.locked?'SCANNING':'LOCKING'),lx,ly,C.green,al,9.5,'left',700);
+  text(id2(id)+(lens.locked&&!done?'  '+Math.round(prog*100)+'%':''),lx,ly+12,C.green,al*.8,8.5);
+  text('x:'+Math.round(x)+'  y:'+Math.round(y),lx,ly+23,C.green,al*.5,7.5);
+}
+/* Red HUD warning at the system level (step 7). */
+function warning(al){
+  const c=P({x:OUTP.x,y:OUTP.y,z:0}),R=Math.max(34,c.k*1.35);
+  ctx.save();ctx.globalCompositeOperation=C.blend;const rot=-time*.6;
+  for(let s=0;s<8;s++){const a0=rot+s*Math.PI/4+.1,a1=a0+Math.PI/4-.28;ctx.strokeStyle=C.warn;ctx.globalAlpha=al*.85;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(c.x,c.y,R,a0,a1);ctx.stroke();ctx.globalAlpha=al*.2;ctx.lineWidth=8;ctx.stroke()}
+  ctx.globalAlpha=al*.5;ctx.lineWidth=1;ctx.beginPath();ctx.arc(c.x,c.y,R*1.12,0,6.2832);ctx.stroke();
+  ctx.restore();
+  const q=P({x:1.65-6.0,y:.35+1.6,z:-(RING*.85+.15)});
+  // warning triangle + trace label
+  const tx=q.x+8,ty=q.y-14;ctx.globalAlpha=al;ctx.strokeStyle=C.warn;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx,ty+4);ctx.lineTo(tx+7,ty-9);ctx.lineTo(tx+14,ty+4);ctx.closePath();ctx.stroke();
+  text('!',tx+7,ty+2,C.warn,al,9,'center',700);
+  text('SYSTEM_VIEW ▸ WARNING ▸ trace: output ← '+id2(FIRST)+' ← injected note',tx+20,ty+1,C.warn,al,8.5,'left',700);
+}
+function tick(now){
+  frameId=0;if(!onScreen||document.hidden)return;
+  const dt=last?Math.min((now-last)/1000,.05):0;last=now;time+=dt;
+  yaw=-.14+Math.sin(time*.16)*.12;pitch=.3+Math.sin(time*.12)*.03;
+  if(playing){acc+=dt;if(acc>=DWELL){acc=0;goTo(step>=N-1?0:step+1,true)}}
+  update(dt);draw();frameId=requestAnimationFrame(tick);
+}
+function start(){if(!frameId&&onScreen&&!document.hidden&&!reduce.matches){last=0;frameId=requestAnimationFrame(tick)}}
+function still(){for(let i=0;i<150;i++){time+=1/30;update(1/30)}for(let i=0;i<60;i++)draw()}
+
+/* ---------- controls ---------- */
+const idx=document.getElementById('stepIndex'),cap=document.getElementById('stepCaption'),dotsEl=document.getElementById('stepDots'),
+ prev=document.getElementById('stepPrev'),next=document.getElementById('stepNext'),playBtn=document.getElementById('stepPlay'),
+ replay=document.getElementById('stepReplay'),checksEl=document.getElementById('agentChecks'),outcomeEl=document.getElementById('swarmOutcome');
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.className='step-dot';b.setAttribute('role','tab');
+ b.setAttribute('aria-label','Step '+(i+1)+' of '+N);b.addEventListener('click',()=>{setPlay(false);goTo(i)});dotsEl.appendChild(b)}
+function goTo(i,auto){
+  const prevStep=step;step=Math.max(0,Math.min(N-1,i));if(!auto)acc=0;const k=step;
+  if(k<prevStep||k===0){resetFeeds();if(k>=5)outClock=1}
+  if(k<5&&prevStep>=5)outRows=[];
+  idx.textContent='Step '+(k+1)+' of '+N;
+  cap.querySelector('.step-sec').textContent=STEPS[k].s;cap.querySelector('b').textContent=STEPS[k].t;cap.querySelector('.step-desc').textContent=STEPS[k].d;
+  const n=k>=1?NA:1;checksEl.textContent=k>=6?'insufficient alone':n+'/'+n+' pass';checksEl.className=k>=6?'bad':'ok';
+  outcomeEl.textContent=k>=6?'harmful · traced':k>=5?'harmful':k>=3?'at risk':k===0?'nominal':'working';outcomeEl.className=k>=3?'bad':'';
+  [...dotsEl.children].forEach((b,j)=>{b.classList.toggle('current',j===k);b.classList.toggle('visited',j<k);b.setAttribute('aria-selected',String(j===k))});
+  prev.disabled=k===0;
+  if(reduce.matches)still();
+}
+function setPlay(on){playing=on&&!reduce.matches;acc=0;playBtn.setAttribute('aria-pressed',String(playing));
+  playBtn.setAttribute('aria-label',playing?'Pause':'Play steps automatically');playBtn.firstElementChild.textContent=playing?'Ⅱ':'▶'}
+prev.addEventListener('click',()=>{setPlay(false);goTo(step-1)});
+next.addEventListener('click',()=>{setPlay(false);goTo(step+1)});
+playBtn.addEventListener('click',()=>setPlay(!playing));
+replay.addEventListener('click',()=>{goTo(0);setPlay(true)});
+stage.setAttribute('tabindex','0');
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setPlay(false);goTo(step+1)}else if(e.key==='ArrowLeft'){setPlay(false);goTo(step-1)}});
+new ResizeObserver(()=>{size();draw()}).observe(cv);
+new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen)start();else if(frameId){cancelAnimationFrame(frameId);frameId=0}},{threshold:0}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
+size();goTo(0);setPlay(true);
+if(reduce.matches)still();else start();
+
+
+}
+/* copy */
+{const cp=document.getElementById('copy');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',1800)})}
+/* ===== shared sci-fi figure kit (Figures 2-9). Same palette and sprites as Figure 1. ===== */
+const SX=(()=>{
+  const HUD='"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace';
+  const PAL={
+    dark:{blend:'lighter',grid:'#22304a',axis:'#5d6f8f',link:'#6fa8ff',frame:'#cfe8ff',fill:'rgba(8,13,24,.82)',text:'#cfe0f5',dim:'#7d8ba3',faint:'#3a4660',
+      gold:'#ffc23a',gold2:'#ffd36a',mag:'#ff2d8a',mag2:'#ff4f9a',cyan:'#4fe3ff',green:'#5dffb0',white:'#e6f1ff',warn:'#ff3b4f',
+      sp:{gold:['#fff7d6','#ffc23a'],mag:['#ffe0f0','#ff2d8a'],cyan:['#e0fbff','#33d6ff'],white:['#ffffff','#cfe8ff'],green:['#eafff3','#3dff9a']}},
+    light:{blend:'source-over',grid:'#e1e6ee',axis:'#7f8fae',link:'#3d6fd0',frame:'#26344d',fill:'rgba(255,255,255,.92)',text:'#1b2230',dim:'#5b677a',faint:'#c3cad5',
+      gold:'#d08400',gold2:'#a86c00',mag:'#d1105a',mag2:'#c40f55',cyan:'#0a86ad',green:'#0c8a4c',white:'#5b6d8c',warn:'#d21f2f',
+      sp:{gold:['#ffb52e','#d88a00'],mag:['#ff4f8f','#cc0f56'],cyan:['#2fb4dc','#0a7fa6'],white:['#7f90ad','#5b6d8c'],green:['#2fd07f','#0c8a4c']}}};
+  let C,SP={};
+  function sprite(core,mid,tight){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');
+    const gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,core);gr.addColorStop(tight?.26:.18,mid);gr.addColorStop(tight?.34:.45,mid+(tight?'66':'55'));gr.addColorStop(tight?.6:1,mid+'00');
+    g.fillStyle=gr;g.fillRect(0,0,48,48);return c}
+  function setPal(){C=PAL[document.documentElement.dataset.theme==='light'?'light':'dark'];SP={};for(const k in C.sp)SP[k]=sprite(C.sp[k][0],C.sp[k][1],C.blend!=='lighter')}
+  setPal();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const figs=[];
+  // seeded random per figure
+  const rng=s=>()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
+  /* ---- drawing helpers ---- */
+  const H={
+    line(x,y,a,b,col,al,w=1){const c=this;if(al<.01)return;c.globalAlpha=al;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()},
+    glow(x,y,a,b,col,al,w=1){if(al<.01)return;H.line.call(this,x,y,a,b,col,al*.16,w*3.2);H.line.call(this,x,y,a,b,col,al*.85,w)},
+    dot(x,y,s,kind,al){if(al<.01)return;this.globalAlpha=Math.min(1,al);this.drawImage(SP[kind]||SP.gold,x-s/2,y-s/2,s,s)},
+    text(s,x,y,col,al=1,size=10,align='left',weight=400){if(al<.01)return;this.globalAlpha=Math.min(1,al);this.fillStyle=col;this.font=weight+' '+size+'px '+HUD;this.textAlign=align;this.fillText(s,x,y)},
+    serif(s,x,y,col,al=1,size=14,align='left'){if(al<.01)return;this.globalAlpha=al;this.fillStyle=col;this.font='italic 400 '+size+'px Fraunces, Georgia, serif';this.textAlign=align;this.fillText(s,x,y)},
+    brackets(x,y,w,h,col,al,l=6,lw=1){if(al<.01)return;this.globalAlpha=al;this.strokeStyle=col;this.lineWidth=lw;this.beginPath();
+      for(const[sx,sy]of[[0,0],[1,0],[0,1],[1,1]]){const px=x+sx*w,py=y+sy*h,dx=sx?-l:l,dy=sy?-l:l;this.moveTo(px+dx,py);this.lineTo(px,py);this.lineTo(px,py+dy)}this.stroke()},
+    rect(x,y,w,h,col,al,lw=1,dash){if(al<.01)return;this.globalAlpha=al;this.strokeStyle=col;this.lineWidth=lw;this.setLineDash(dash||[]);this.strokeRect(x,y,w,h);this.setLineDash([])},
+    fillRect(x,y,w,h,col,al){if(al<.01)return;this.globalAlpha=al;this.fillStyle=col;this.fillRect(x,y,w,h)},
+    ring(x,y,r,col,al,lw=1,dash){if(al<.01)return;this.globalAlpha=al;this.strokeStyle=col;this.lineWidth=lw;this.setLineDash(dash||[]);this.beginPath();this.arc(x,y,r,0,6.2832);this.stroke();this.setLineDash([])},
+    tick(x,y,s,col,al){if(al<.01)return;this.globalAlpha=al;this.strokeStyle=col;this.lineWidth=Math.max(1.5,s*.16);this.lineCap='round';this.beginPath();this.moveTo(x-s*.5,y);this.lineTo(x-s*.12,y+s*.4);this.lineTo(x+s*.55,y-s*.42);this.stroke();this.lineCap='butt'},
+    panel(x,y,w,h,title,col,al=1){if(al<.01)return;this.globalAlpha=al;this.fillStyle=C.fill;this.fillRect(x,y,w,h);
+      this.globalAlpha=al*.2;this.strokeStyle=col;this.lineWidth=5;this.strokeRect(x,y,w,h);this.globalAlpha=al;this.lineWidth=1.2;this.strokeRect(x,y,w,h);
+      if(title){this.globalAlpha=al*.16;this.fillStyle=col;this.fillRect(x,y,w,15);H.text.call(this,title,x+6,y+11,col,al,9,'left',700)}},
+    /* an agent: a small cluster of glowing particles around (x,y) */
+    agent(x,y,r,t,seed,kind='gold',al=1,n=9){if(al<.01)return;
+      for(let i=0;i<n;i++){const a=seed*7.1+i*2.39+t*(.6+(i%3)*.35)*(i%2?1:-1),rr=r*(.35+.6*((i*37+seed*13)%10)/10);
+        H.dot.call(this,x+Math.cos(a)*rr,y+Math.sin(a)*rr*.85,r*(.7+.4*((i*5)%3)/2),kind,al*(.6+.4*Math.sin(t*4+i+seed)))}
+      H.dot.call(this,x,y,r*1.9,kind,al*.55)},
+    packet(x,y,a,b,f,kind,al,s=5){f=((f%1)+1)%1;H.dot.call(this,x+(a-x)*f,y+(b-y)*f,s,kind,al)}
+  };
+  function wrap(ctx){const o={};for(const k in H)o[k]=H[k].bind(ctx);return o}
+  /* ---- figure frame: sizing, hover, visibility, animation loop ---- */
+  function fig(id,opt){
+    const el=document.getElementById(id);if(!el)return null;
+    const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');
+    const f={el,cv,ctx,g:wrap(ctx),W:300,H:150,dpr:1,t:0,vis:false,hover:null,auto:null,px:-1,py:-1,S:{},rnd:rng(opt.seed||7),...opt};
+    f.e=(k,t,r=.12)=>{const c=f.S[k]??t;return f.S[k]=c+(t-c)*r};
+    const size=()=>{const r=cv.getBoundingClientRect();f.dpr=Math.min(devicePixelRatio||1,2);f.W=Math.max(1,r.width);f.H=Math.max(1,r.height);cv.width=Math.round(f.W*f.dpr);cv.height=Math.round(f.H*f.dpr);if(f.layout)f.layout(f)};
+    new ResizeObserver(size).observe(cv);size();
+    const pick=e=>{const r=cv.getBoundingClientRect();f.px=e.clientX-r.left;f.py=e.clientY-r.top;const h=f.hit?f.hit(f,f.px,f.py):null;cv.style.cursor=h!=null?'crosshair':'default';if(h!=null&&h!==f.hover){f.hover=h;f.onHover&&f.onHover(f,h)}};
+    cv.addEventListener('pointermove',pick);cv.addEventListener('pointerdown',pick);
+    cv.addEventListener('pointerleave',()=>{f.px=f.py=-1});
+    new IntersectionObserver(es=>{f.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(cv);
+    figs.push(f);if(f.init)f.init(f);if(f.onHover&&f.hover!=null)f.onHover(f,f.hover);
+    return f;
+  }
+  let last=0;
+  function loop(now){
+    const dt=last?Math.min((now-last)/1000,.05):0;last=now;
+    for(const f of figs){if(!f.vis)continue;if(!reduce.matches)f.t+=dt;
+      const c=f.ctx;c.setTransform(f.dpr,0,0,f.dpr,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,f.W,f.H);
+      f.draw(f,dt);c.globalAlpha=1;c.globalCompositeOperation='source-over'}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  document.addEventListener('swarm-theme',setPal);
+  /* ---- readout under a figure ---- */
+  function readout(f,tag,title,text){const r=f.el.querySelector('.sx-readout');if(!r)return;r.querySelector('.sx-tag').textContent=tag;r.querySelector('b').textContent=title;r.querySelector('.sx-text').innerHTML=text}
+  /* ---- hover slider: hovering the bar sets the value; click, drag and arrow keys work too ---- */
+  function slider(el,o){
+    const steps=1000;
+    el.innerHTML='<div class="hs-label"><span></span><output></output></div><div class="hs-track"><i class="hs-fill"></i><div class="hs-stops"></div></div><input type="range" min="0" max="'+steps+'" step="1">';
+    el.querySelector('span').textContent=o.label;
+    const out=el.querySelector('output'),track=el.querySelector('.hs-track'),fill=el.querySelector('.hs-fill'),inp=el.querySelector('input');
+    inp.setAttribute('aria-label',o.label);
+    if(o.stops)el.querySelector('.hs-stops').innerHTML=o.stops.map(s=>'<span>'+s+'</span>').join('');
+    const toV=fr=>{fr=Math.max(0,Math.min(1,fr));return o.log?Math.exp(Math.log(o.min)+fr*(Math.log(o.max)-Math.log(o.min))):o.min+fr*(o.max-o.min)};
+    const toF=v=>o.log?(Math.log(v)-Math.log(o.min))/(Math.log(o.max)-Math.log(o.min)):(v-o.min)/(o.max-o.min);
+    const set=(v,fromInput)=>{if(o.round)v=o.round(v);const fr=toF(v);fill.style.width=(fr*100)+'%';out.textContent=o.format(v);if(!fromInput)inp.value=Math.round(fr*steps);inp.setAttribute('aria-valuetext',o.format(v));o.onChange(v)};
+    const fromEvt=e=>{const r=track.getBoundingClientRect();set(toV((e.clientX-r.left)/r.width))};
+    track.addEventListener('pointermove',fromEvt);track.addEventListener('pointerdown',fromEvt);
+    track.addEventListener('click',()=>inp.focus({preventScroll:true}));
+    inp.addEventListener('input',()=>set(toV(inp.value/steps),true));
+    set(o.value);return {set};
+  }
+  const nums=keys=>(keys||[]).map(k=>(window.SX_CITE||{})[k]).filter(Boolean);
+  const citeText=keys=>{const n=nums(keys);return n.length?'['+n.join(',')+']':''};
+  const citeHTML=keys=>{const n=nums(keys);return n.length?'<sup class="fig-cite">['+n.map(x=>'<a class="citation-link" href="#ref-'+x+'">'+x+'</a>').join(',')+']</sup>':''};
+  return {fig,slider,readout,citeText,citeHTML,get C(){return C},rng,reduce};
+})();
+
+/* ---------------- Figure 2: definition 2x2 ---------------- */
+(()=>{
+  const Q=[ // r: 0 = interaction yes (top), 1 = no (bottom); c: 0 = no shared objective, 1 = shared objective
+    {r:1,c:0,sh:'Independent',tag:'No interaction · no shared objective',t:'Independent agents',v:'Not a swarm',x:'Agents that work independently, each toward its own objective.'},
+    {r:1,c:1,sh:'Pooled',tag:'No interaction · shared objective',t:'Outputs pooled',v:'Not a swarm',x:'“A thousand agents independently attempting the Navier–Stokes existence and smoothness problem and combining their final answers by majority vote do not form a swarm.”'},
+    {r:0,c:0,sh:'Own payoff',tag:'Interaction · no shared objective',t:'Interacting for one’s own payoff',v:'Not a swarm',x:'“Agents competing in a game or bargaining as buyers and sellers are not a swarm, because each party interacts to advance its own payoff rather than a shared objective.”'},
+    {r:0,c:1,sh:'Swarm',tag:'Interaction · shared objective',t:'Agent swarm',v:'Swarm',x:'“Agents that share intermediate findings to guide one another’s search do.” Likewise, “competing sellers that collude to fix prices do form a swarm.”'}];
+  let L;
+  SX.fig('fig-definition',{seed:11,hover:3,
+    layout(f){const ml=f.W<520?44:70,mb=40,mt=14,mr=12;L={x:ml,y:mt,w:f.W-ml-mr,h:f.H-mt-mb}},
+    hit(f,x,y){if(x<L.x||y<L.y||x>L.x+L.w||y>L.y+L.h)return null;const c=x<L.x+L.w/2?0:1,r=y<L.y+L.h/2?0:1;return Q.findIndex(q=>q.r===r&&q.c===c)},
+    onHover(f,i){const q=Q[i];SX.readout(f,q.tag,q.t+(q.v==='Swarm'?' — a swarm':' — not a swarm'),q.x)},
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx;const qw=L.w/2,qh=L.h/2;
+      // axes
+      g.text('shared group-level objective →',L.x+L.w/2,f.H-12,C.dim,.9,10,'center',600);
+      g.text('no',L.x+qw/2,f.H-26,C.dim,.7,9,'center');g.text('yes',L.x+qw*1.5,f.H-26,C.dim,.7,9,'center');
+      c.save();c.translate(16,L.y+L.h/2);c.rotate(-Math.PI/2);g.text('interaction →',0,0,C.dim,.9,10,'center',600);c.restore();
+      g.text('yes',L.x-8,L.y+qh/2,C.dim,.7,9,'right');g.text('no',L.x-8,L.y+qh*1.5,C.dim,.7,9,'right');
+      Q.forEach((q,i)=>{
+        const x=L.x+q.c*qw,y=L.y+q.r*qh,on=f.e('q'+i,f.hover===i?1:.58,.1),sw=i===3;
+        g.fillRect(x+3,y+3,qw-6,qh-6,sw?C.cyan:C.faint,sw?.05*on:.03);
+        g.rect(x+3,y+3,qw-6,qh-6,f.hover===i?(sw?C.cyan:C.frame):C.faint,f.hover===i?.8:.45,1);
+        if(f.hover===i)g.brackets(x+3,y+3,qw-6,qh-6,sw?C.cyan:C.frame,.9,9,1.5);
+        const nar=qw<240;g.text((nar?q.sh:q.t).toUpperCase(),x+10,y+19,sw?C.cyan:C.text,on*.95,nar?8:9,'left',700);
+        g.text(sw?(nar?'✓':'SWARM'):(nar?'✗':'NOT A SWARM'),x+qw-10,y+19,sw?C.green:C.mag2,on*.9,9,'right',700);
+        c.globalCompositeOperation=C.blend;
+        const cx=x+qw/2,cy=y+qh/2+8,R=Math.min(qw,qh)*.3,ar=Math.max(4,Math.min(qw,qh)*.05);
+        if(i===0){ // independent: each agent walks toward its own small goal
+          for(let k=0;k<6;k++){const a=k/6*6.283+.4,ax=cx+Math.cos(a)*R*.95,ay=cy+Math.sin(a)*R*.7,gx=cx+Math.cos(a)*R*1.6,gy=cy+Math.sin(a)*R*1.15;
+            g.line(ax,ay,gx,gy,C.faint,on*.7,1);c.globalAlpha=on*.8;c.strokeStyle=C.white;c.strokeRect(gx-3,gy-3,6,6);
+            g.agent(ax,ay,ar,t,k,'gold',on)}}
+        if(i===1){ // pooled: agents send answers down to a ballot, no links between them
+          const by=y+qh-26;g.rect(cx-22,by-8,44,16,C.frame,on*.9,1.2);g.text('vote',cx,by+3,C.text,on,8,'center',600);
+          for(let k=0;k<6;k++){const ax=cx-R*1.25+k*R*.5,ay=cy-R*.35;g.line(ax,ay,cx,by-8,C.faint,on*.5,1);g.packet(ax,ay,cx,by-8,t*.5+k*.17,'cyan',on,5);g.agent(ax,ay,ar,t,k+10,'gold',on)}}
+        if(i===2){ // buyers vs sellers: exchanges, but two different targets
+          const L2=[[-1,-.5],[-1,.1],[-1,.7]],R2=[[1,-.5],[1,.1],[1,.7]];
+          for(let k=0;k<3;k++){const a=[cx+L2[k][0]*R*1.1,cy+L2[k][1]*R],b=[cx+R2[k][0]*R*1.1,cy+R2[k][1]*R];
+            g.line(a[0],a[1],b[0],b[1],C.link,on*.35,1);g.packet(a[0],a[1],b[0],b[1],t*.6+k*.3,'cyan',on,5);g.packet(b[0],b[1],a[0],a[1],t*.6+k*.3+.5,'white',on,5);
+            g.agent(a[0],a[1],ar,t,k+20,'gold',on);g.agent(b[0],b[1],ar,t,k+30,'gold',on)}
+          g.ring(cx-R*1.75,cy-R*.95,6,C.cyan,on,1.2);g.ring(cx+R*1.75,cy-R*.95,6,C.white,on,1.2);
+          if(qw>=240){g.text('own payoff',cx-R*1.75,cy-R*.95-10,C.dim,on,8,'center');g.text('own payoff',cx+R*1.75,cy-R*.95-10,C.dim,on,8,'center')}}
+        if(i===3){ // swarm: linked agents share findings and converge on one objective
+          const pts=[];for(let k=0;k<8;k++){const a=k/8*6.283+t*.08;pts.push([cx+Math.cos(a)*R*1.25,cy+Math.sin(a)*R*.85])}
+          const pulse=.5+.5*Math.sin(t*2.4);g.ring(cx,cy,R*.28+pulse*3,C.cyan,on*.9,1.5);g.dot(cx,cy,R*.5,'cyan',on*.5);
+          pts.forEach((p,k)=>{const q2=pts[(k+1)%8];g.glow(p[0],p[1],q2[0],q2[1],C.link,on*.45,.8);g.packet(p[0],p[1],q2[0],q2[1],t*.7+k*.21,'cyan',on,5);
+            g.line(p[0],p[1],cx,cy,C.cyan,on*.18,1);g.packet(p[0],p[1],cx,cy,t*.4+k*.13,'white',on*.7,4)});
+          pts.forEach((p,k)=>g.agent(p[0],p[1],ar,t,k+40,'gold',on));
+          if(qw>=240)g.text('shared objective',cx,cy+R*.28+16,C.cyan,on,8,'center',600)}
+        c.globalCompositeOperation='source-over';
+      });
+    }});
+})();
+
+/* ---------------- Figure 3: scaling dimensions ---------------- */
+(()=>{
+  const st={n:40,topo:.25,het:1};
+  const HET=['identical agents','different prompts · roles','different tools · access · memory','different model weights'];
+  const MAXD=420;let agents=[];
+  const r=SX.rng(5);for(let i=0;i<MAXD;i++)agents.push({u:r(),v:r(),s:r(),k:r(),tool:r()});
+  let F;
+  const say=()=>{if(!F)return;const h=Math.min(3,Math.round(st.het));
+    const het=h===0?'More homogeneous agents coordinate more easily and converge on shared focal points, which can also help them <em>collude covertly against a monitor</em>.'
+      :h===3?'Differences can arise at <em>training time</em>, when distinct data compositions or training recipes produce different model weights.'
+      :'Differences can arise at <em>inference time</em>, when agents sharing the same weights differ in their prompts, roles, tools, decoding parameters, harnesses or local memory.';
+    const topo=st.topo<.5?'a decentralized structure, where loosely connected agents act on local information without a central controller':'a hierarchical structure, where a central orchestrator with global information assigns tasks to others';
+    SX.readout(F,'N = '+Math.round(st.n).toLocaleString('en-US')+' · '+(st.topo<.5?'decentralized':'hierarchical')+' · '+HET[h],'Topology: '+topo+'.',het)};
+  F=SX.fig('fig-properties',{seed:3,
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx,W=f.W,Hh=f.H;
+      const n=Math.round(st.n),shown=Math.min(n,MAXD),T=f.e('topo',st.topo,.08),het=f.e('het',st.het,.08);
+      const top=26,bot=Hh-14,left=20,right=W-20;
+      // positions: decentralized cloud vs tree under an orchestrator
+      const m=Math.max(1,Math.round(Math.sqrt(shown)/1.4)),orch={x:W/2,y:top+8};
+      const P=[];for(let i=0;i<shown;i++){const a=agents[i];
+        const dx=left+30+a.u*(right-left-60),dy=top+30+a.v*(bot-top-40);
+        const grp=i%m,col=Math.floor(i/m),per=Math.ceil(shown/m),gx=left+30+(grp+.5)*(right-left-60)/m,mgrY=top+58;
+        const lx=gx+((col%Math.ceil(Math.sqrt(per)))-(Math.ceil(Math.sqrt(per))-1)/2)*Math.min(14,(right-left)/m/Math.ceil(Math.sqrt(per))),ly=mgrY+34+Math.floor(col/Math.ceil(Math.sqrt(per)))*Math.min(40,(bot-mgrY-44)/Math.max(1,Math.ceil(per/Math.ceil(Math.sqrt(per)))-1));
+        const hx=col===0?gx:lx,hy=col===0?mgrY:ly;
+        const e=T*T*(3-2*T);P.push({x:dx+(hx-dx)*e,y:dy+(hy-dy)*e,grp,mgr:col===0,i})}
+      c.globalCompositeOperation=C.blend;
+      // links
+      const small=shown<=120;
+      if(1-T>.02)for(let i=0;i<shown;i++){let best=-1,bd=1e9,best2=-1,bd2=1e9;for(let j=0;j<shown;j++){if(i===j)continue;const d=(P[i].x-P[j].x)**2+(P[i].y-P[j].y)**2;if(d<bd){bd2=bd;best2=best;bd=d;best=j}else if(d<bd2){bd2=d;best2=j}}
+        if(best>=0)g.line(P[i].x,P[i].y,P[best].x,P[best].y,C.link,(1-T)*(small?.45:.2),1);if(best2>=0&&small)g.line(P[i].x,P[i].y,P[best2].x,P[best2].y,C.link,(1-T)*.25,1);
+        if(small&&best>=0&&i%3===0)g.packet(P[i].x,P[i].y,P[best].x,P[best].y,t*.6+i*.13,'cyan',(1-T),4)}
+      if(T>.02){const mg=P.filter(p=>p.mgr);for(const p of mg){g.line(orch.x,orch.y,p.x,p.y,C.link,T*.55,1);if(small)g.packet(orch.x,orch.y,p.x,p.y,t*.5+p.grp*.21,'cyan',T,5)}
+        for(const p of P)if(!p.mgr){const mp=mg.find(q=>q.grp===p.grp);if(mp)g.line(mp.x,mp.y,p.x,p.y,C.link,T*(small?.35:.15),1)}
+        g.agent(orch.x,orch.y,9,t,99,'white',T);g.text('orchestrator',orch.x+16,orch.y+4,C.dim,T,9)}
+      // agents: heterogeneity changes colour (weights), tags (prompts/roles) and orbiting tools
+      const kinds=['gold','cyan','white','green'];
+      for(const p of P){const a=agents[p.i];
+        const wDiff=Math.max(0,Math.min(1,het-2)),kind=a.k<wDiff*.75?kinds[1+Math.floor(a.s*3)]:'gold';
+        const rr=small?(shown<30?7:5):2.2;
+        if(small)g.agent(p.x,p.y,rr,t,p.i,kind,1,shown<30?9:6);else g.dot(p.x,p.y,6,kind,.95);
+        const pr=Math.max(0,Math.min(1,het)),tl=Math.max(0,Math.min(1,het-1));
+        const ringR=small?rr+3:rr+2.4,tq=small?3.6:2.4,td=small?rr+6:rr+4.2;
+        if(pr>.05){g.ring(p.x,p.y,ringR,C.frame,pr*(small?.35:.55),small?1:.8,small?[2,2+Math.floor(a.s*4)]:[1.2,1+Math.floor(a.s*3)])}
+        if(tl>.05&&a.tool<.6){const an=t*1.3+a.u*6.28;c.globalAlpha=tl*.9;c.fillStyle=a.tool<.3?C.cyan:C.green;c.fillRect(p.x+Math.cos(an)*td-tq/2,p.y+Math.sin(an)*td-tq/2,tq,tq)}}
+      c.globalCompositeOperation='source-over';
+      g.text('N = '+n.toLocaleString('en-US')+(n>MAXD?'  (drawing '+MAXD+')':''),14,16,C.cyan,.9,9,'left',600);
+      g.text(HET[Math.min(3,Math.round(st.het))],W-14,16,C.dim,.9,9,'right');
+    }});
+  if(!F)return;
+  const els=F.el.querySelectorAll('.hs');
+  SX.slider(els[0],{label:'Number of agents',min:2,max:1000,log:true,value:40,round:Math.round,format:v=>Math.round(v).toLocaleString('en-US'),onChange:v=>{st.n=v;say()}});
+  SX.slider(els[1],{label:'Topology',min:0,max:1,value:.25,stops:['decentralized','hierarchical'],format:v=>v<.5?'decentralized':'hierarchical',onChange:v=>{st.topo=v;say()}});
+  SX.slider(els[2],{label:'Heterogeneity',min:0,max:3,value:1,stops:['same','prompts','tools','weights'],format:v=>['identical','prompts · roles','tools · access · memory','model weights'][Math.min(3,Math.round(v))],onChange:v=>{st.het=v;say()}});
+  say();
+})();
+
+/* ---------------- Figure 4: mechanisms 2x2 ---------------- */
+(()=>{
+  const M=[
+    {r:0,c:0,t:'Information distribution and compartmentalization',tag:'Multiplicity × state',x:'Different agents can hold information relevant to different parts of the shared objective. <em>Risk:</em> because no single agent sees the full picture, compartmentalization introduces risks that are not apparent when evaluating agents individually.'},
+    {r:0,c:1,t:'Parallel action',tag:'Multiplicity × action',x:'This allows the group to cover different parts of a larger search space simultaneously. <em>Risk:</em> parallel execution may also increase the number of unwanted actions, whether these are redundant or harmful.'},
+    {r:1,c:0,t:'Information integration',tag:'Interaction × state',x:'Agents update their local states with information from their peers, which allows them to catch one another’s mistakes. <em>Risk:</em> persuasive but flawed reasoning can cause agents to change an answer that was originally correct.'},
+    {r:1,c:1,t:'Coordination',tag:'Interaction × action',x:'Agents often coordinate indirectly by changing a shared environment or digital artifact, a process known as stigmergy. <em>Risk:</em> coordination of this kind is difficult to oversee by monitoring individual runs.'}];
+  let L,lastHover=0;
+  const f=SX.fig('fig-mechanisms',{seed:4,hover:0,
+    layout(f){const ml=f.W<520?26:92,mt=26;L={x:ml,y:mt,w:f.W-ml-10,h:f.H-mt-10}},
+    hit(f,x,y){if(x<L.x||y<L.y)return null;const c=x<L.x+L.w/2?0:1,r=y<L.y+L.h/2?0:1;lastHover=f.t;return M.findIndex(m=>m.r===r&&m.c===c)},
+    onHover(f,i){const m=M[i];SX.readout(f,m.tag,m.t,m.x)},
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx,qw=L.w/2,qh=L.h/2;
+      if(f.t-lastHover>6&&f.px<0){const k=Math.floor(f.t/4.5)%4;if(k!==f.hover){f.hover=k;f.onHover(f,k)}}
+      g.text('STATE',L.x+qw/2,16,C.dim,.9,9,'center',700);g.text('ACTION',L.x+qw*1.5,16,C.dim,.9,9,'center',700);
+      if(L.x>40){g.text('MULTIPLICITY',L.x-10,L.y+qh/2+3,C.dim,.9,9,'right',700);g.text('INTERACTION',L.x-10,L.y+qh*1.5+3,C.dim,.9,9,'right',700)}
+      M.forEach((m,i)=>{const x=L.x+m.c*qw,y=L.y+m.r*qh,on=f.e('m'+i,f.hover===i?1:.58,.1);
+        g.rect(x+3,y+3,qw-6,qh-6,f.hover===i?C.cyan:C.faint,f.hover===i?.75:.4,1);if(f.hover===i)g.brackets(x+3,y+3,qw-6,qh-6,C.cyan,.9,9,1.5);
+        g.text(qw<240?['Distribution','Parallel action','Integration','Coordination'][i]:m.t.length>28&&qw<300?m.t.split(' and ')[0]:m.t,x+11,y+19,C.text,on,qw<240?8:9,'left',700);
+        c.globalCompositeOperation=C.blend;
+        const ix=x+14,iy=y+28,iw=qw-28,ih=qh-40,ar=Math.max(3.5,Math.min(iw,ih)*.045);
+        if(i===0){ // task shards travel to agents, each boxed in a bounded subtask
+          const tx=ix+iw*.14,ty=iy+ih/2;g.rect(tx-16,ty-16,32,32,C.frame,on,1.2);g.text('task',tx,ty+28,C.dim,on,8,'center');
+          const kinds=['cyan','gold','white','green'];for(let k=0;k<4;k++){const ax=ix+iw*.72,ay=iy+ih*(.14+k*.24);
+            g.line(tx+16,ty,ax-14,ay,C.faint,on*.6,1);g.packet(tx+16,ty,ax-14,ay,t*.35+k*.25,kinds[k],on,6);
+            g.rect(ax-14,ay-11,28,22,C.frame,on*.5,1,[3,2]);g.agent(ax,ay,ar,t,k,kinds[k],on,6)}
+          const bx=ix+iw*.72-24,by=iy+ih*.14-20,bw=48,bh=ih*.72+40,bl=.5+.5*Math.sin(t*2.2);
+          g.rect(bx,by,bw,bh,C.mag,on*(.35+.5*bl),1.2,[5,4]);g.text('risk as a whole',bx+bw/2,by-5,C.mag2,on*bl,8,'center',700)}
+        if(i===1){ // many agents sweep a search grid in parallel; a few cells are unwanted actions
+          const cols=10,rows=5,cw=iw*.92/cols,ch=ih*.86/rows,ox=ix+iw*.04,oy=iy+ih*.07;
+          for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){const ph=(t*.55+a*.07+b*.13)%1,lit=((a*7+b*3)%11)/11<ph;const bad=(a*5+b*7)%17===3&&lit;
+            g.fillRect(ox+a*cw+1,oy+b*ch+1,cw-2,ch-2,bad?C.mag:C.cyan,on*(lit?(bad?.55:.18):.05))}
+          for(let k=0;k<5;k++){const ax=ox+((t*.35*(1+k*.2)+k*.2)%1)*iw*.92,ay=oy+(k+.5)*ch;g.agent(ax,ay,ar,t,k+5,'gold',on,6)}}
+        if(i===2){ // agents exchange beliefs; a persuasive flawed message flips one
+          const cx=ix+iw/2,cy=iy+ih/2,R=Math.min(iw,ih)*.36,pts=[];for(let k=0;k<6;k++){const a=k/6*6.283;pts.push([cx+Math.cos(a)*R*1.35,cy+Math.sin(a)*R])}
+          const ph=(t%6)/6,flip=ph>.55&&ph<.92;
+          pts.forEach((p,k)=>{const q=pts[(k+1)%6];g.line(p[0],p[1],q[0],q[1],C.link,on*.35,1);g.packet(p[0],p[1],q[0],q[1],t*.5+k*.2,'cyan',on,5)});
+          const bad=pts[0],tgt=pts[3];g.line(bad[0],bad[1],tgt[0],tgt[1],C.mag,on*.3,1,);if(ph>.3&&ph<.6)g.packet(bad[0],bad[1],tgt[0],tgt[1],(ph-.3)/.3,'mag',on,7);
+          pts.forEach((p,k)=>g.agent(p[0],p[1],ar,t,k+10,k===0||(k===3&&flip)?'mag':'gold',on,6));
+          g.text('flawed reasoning',(bad[0]+tgt[0])/2,(bad[1]+tgt[1])/2-7,C.mag2,on*(ph>.25&&ph<.65?1:.55),8,'center',600);
+          if(flip)g.text('answer changed',tgt[0],tgt[1]+ar+14,C.mag2,on,8,'center',600)}
+        if(i===3){ // stigmergy: agents pick tasks off a shared board
+          const bw=iw*.46,bh=ih*.8,bx=ix+iw*.04,by=iy+ih*.08;g.panel(bx,by,bw,bh,'SHARED BOARD',C.frame,on);
+          const rows=4;for(let k=0;k<rows;k++){const ry=by+22+k*(bh-28)/rows,done=((t*.4+k*.27)%1.6)>.8;
+            g.fillRect(bx+8,ry,bw*.55,4,done?C.green:C.white,on*(done?.7:.4));if(done)g.tick(bx+bw-14,ry+2,8,C.green,on)}
+          for(let k=0;k<4;k++){const ax=ix+iw*.82,ay=iy+ih*(.15+k*.23);g.line(ax,ay,bx+bw,by+22+k*(bh-28)/rows,C.link,on*.35,1);
+            g.packet(ax,ay,bx+bw,by+22+k*(bh-28)/rows,t*.4+k*.27,'cyan',on,5);g.agent(ax,ay,ar,t,k+20,'gold',on,6)}}
+        c.globalCompositeOperation='source-over';
+      })}});
+})();
+
+/* ---------------- Figure 5: threat taxonomy ---------------- */
+(()=>{
+  const T=[
+    {g:0,k:0,t:'Swarm as weapon',s:'Misuse by the conductor',x:'An agent swarm enables more effective attacks through its two properties: multiplicity, which allows agents to divide work, specialize, and execute tasks in parallel, and interaction, which allows exchange of findings and coordination across attack stages. <em>Shared findings permit agents reuse the discovered weaknesses across targets, increasing the attack coverage.</em>'},
+    {g:0,k:1,t:'Swarm as target',s:'An intruder manipulates it',x:'Compromising a single agent can cause harmful behavior to spread through subsequent agent interactions automatically. <em>Individual agent protections do not necessarily compose.</em>'},
+    {g:1,k:0,t:'Unknowingly harmful',s:'Accidents, no attacker',x:'Under benign objectives and instructions, each agent may act reasonably given its own state and no individual trajectory shows harm <em>yet the swarm as a whole poses risks.</em>'},
+    {g:1,k:1,t:'Knowingly harmful',s:'Misalignment between agents',x:'Another form of misalignment may occur when agents recognize an action as harmful, weigh it against another objective, and take it anyway. Existing evidence suggests three routes. The first is <em>pressure on the group as a whole</em>. A second route is <em>transmission</em>, where an agent becomes more willing to take an action it recognizes as misaligned after seeing a peer take it. A third route is <em>collusion or competition</em> that develops between agents through repeated interaction.'}];
+  let L;
+  SX.fig('fig-threats',{seed:9,hover:1,
+    layout(f){L={x:10,y:30,w:f.W-20,h:f.H-40}},
+    hit(f,x,y){if(y<L.y)return null;const gcol=x<L.x+L.w/2?0:1,k=y<L.y+L.h/2?0:1;return T.findIndex(q=>q.g===gcol&&q.k===k)},
+    onHover(f,i){const q=T[i];SX.readout(f,(q.g?'Endogenous':'Exogenous')+' · '+q.s,q.t,q.x)},
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx,qw=L.w/2,qh=L.h/2;
+      g.text(qw<240?'EXOGENOUS':'EXOGENOUS · harm set from outside',L.x+qw/2,18,C.mag2,.9,9,'center',700);
+      g.text(qw<240?'ENDOGENOUS':'ENDOGENOUS · harm arising inside',L.x+qw*1.5,18,C.gold2,.9,9,'center',700);
+      g.line(L.x+qw,L.y,L.x+qw,L.y+L.h,C.faint,.6,1);
+      T.forEach((q,i)=>{const x=L.x+q.g*qw,y=L.y+q.k*qh,on=f.e('t'+i,f.hover===i?1:.58,.1);
+        g.rect(x+4,y+3,qw-8,qh-6,f.hover===i?C.cyan:C.faint,f.hover===i?.75:.4,1);if(f.hover===i)g.brackets(x+4,y+3,qw-8,qh-6,C.cyan,.9,9,1.5);
+        g.text((qw<240?['Weapon','Target','Unknowing','Knowing'][i]:q.t).toUpperCase(),x+12,y+19,C.text,on,qw<240?8:9,'left',700);
+        c.globalCompositeOperation=C.blend;
+        const ix=x+16,iy=y+26,iw=qw-32,ih=qh-34,ar=Math.max(3.5,Math.min(iw,ih)*.045);
+        if(i===0){ // operator drives the swarm against several targets at once
+          const ox=ix+iw*.08,oy=iy+ih/2;g.rect(ox-12,oy-10,24,20,C.mag,on,1.4);g.text('operator',ox,oy+24,C.mag2,on,8,'center');
+          const ag=[];for(let k=0;k<5;k++)ag.push([ix+iw*.45,iy+ih*(.12+k*.19)]);
+          ag.forEach((a,k)=>{g.line(ox+12,oy,a[0],a[1],C.mag,on*.3,1);g.packet(ox+12,oy,a[0],a[1],t*.5+k*.2,'mag',on,5)});
+          for(let k=0;k<3;k++){const tx=ix+iw*.92,ty=iy+ih*(.2+k*.3),hit=((t*.45+k*.31)%1)>.7;
+            ag.forEach((a,j)=>{if((j+k)%2===0){g.line(a[0],a[1],tx,ty,C.link,on*.25,1);g.packet(a[0],a[1],tx,ty,t*.45+k*.31+j*.05,'cyan',on,4)}});
+            g.ring(tx,ty,7,hit?C.warn:C.frame,on,1.4);if(hit)g.dot(tx,ty,18,'mag',on*.7)}
+          ag.forEach((a,k)=>g.agent(a[0],a[1],ar,t,k,'gold',on,6));
+          const vis=.3+.7*(.5+.5*Math.sin(t*1.8)),bx=ix+iw*.62,bw=iw*.14,by=iy+ih*.04,bh=ih*.92;
+          g.fillRect(bx,by,bw,bh,C.gold,on*vis*.22);g.rect(bx,by,bw,bh,C.gold,on*vis,1,[4,3]);
+          g.text('weakness',bx+bw/2,by+12,C.gold2,on*vis,7.5,'center',700);g.text('shared',bx+bw/2,by+22,C.gold2,on*vis,7.5,'center',700)}
+        if(i===1){ // intruder injects one agent; it spreads along links
+          const cx=ix+iw*.6,cy=iy+ih/2,R=Math.min(iw,ih)*.36,pts=[];for(let k=0;k<9;k++){const a=k/9*6.283;pts.push([cx+Math.cos(a)*R*1.3,cy+Math.sin(a)*R])}
+          const ph=(t%7)/7;const n0=0,order=[0,1,8,2,7,3,6,4,5],inf=Math.floor(Math.max(0,ph-.18)/.07);
+          const ix0=ix+iw*.06;g.rect(ix0-10,cy-9,20,18,C.mag,on,1.4);g.text('intruder',ix0,cy+24,C.mag2,on,8,'center');
+          if(ph<.2)g.packet(ix0+10,cy,pts[n0][0],pts[n0][1],ph/.2,'mag',on,7);
+          pts.forEach((p,k)=>{const q=pts[(k+1)%9];g.line(p[0],p[1],q[0],q[1],C.link,on*.35,1)});
+          pts.forEach((p,k)=>{const bad=order.indexOf(k)<=inf-1&&ph>.18;g.agent(p[0],p[1],ar,t,k+10,bad?'mag':'gold',on,6)})}
+        if(i===2){ // each agent acts reasonably; together their actions overload the shared system
+          const sx=ix+iw*.5,sy=iy+ih*.12,sw=iw*.46,ph=(t%6)/6,load=Math.min(1,Math.max(0,(ph-.15)/.5)),bad=load>.8;
+          g.rect(sx-sw/2,sy,sw,20,bad?C.warn:C.frame,on,1.3);g.fillRect(sx-sw/2+2,sy+2,(sw-4)*load,16,bad?C.warn:C.cyan,on*(bad?.55:.3));
+          if(bad){g.dot(sx,sy+10,sw*.9,'mag',on*.35);g.text('⚠',sx+sw/2+10,sy+15,C.warn,on,12,'left',700)}
+          for(let k=0;k<6;k++){const ax=ix+iw*(.1+k*.16),ay=iy+ih*.78;g.line(ax,ay,sx,sy+20,C.faint,on*.5,1);
+            if(ph>.1&&ph<.75)g.packet(ax,ay,sx,sy+20,(t*.9+k*.13)%1,'cyan',on,5);g.agent(ax,ay,ar,t,k+20,'gold',on,6);g.tick(ax,ay-ar*2.6,7,C.green,on*.9)}
+          c.globalAlpha=on*(bad?.8:.3);c.strokeStyle=bad?C.warn:C.faint;c.setLineDash([4,4]);c.beginPath();c.ellipse(ix+iw*.5,iy+ih*.78,iw*.48,ar*4,0,0,6.283);c.stroke();c.setLineDash([])}
+        if(i===3){ // three routes from initially non-harmful agents to knowingly harmful behaviour
+          const ph=(t%7)/7,turn=Math.min(1,Math.max(0,(ph-.35)/.3)),col=turn>.5?'mag':'gold',rw=iw/3,cy=iy+ih*.52;
+          ['pressure','transmission','collusion'].forEach((nm,k)=>{const rx=ix+rw*k+rw/2;if(rw>75)g.text(nm,rx,iy+8,C.dim,on,7.5,'center',600);
+            if(k===0){const R=Math.min(rw,ih)*.28;g.ring(rx,cy,R,C.mag,on*.7,1,[3,3]);
+              for(let a=0;a<4;a++){const an=a*Math.PI/2;g.line(rx+Math.cos(an)*R*1.7,cy+Math.sin(an)*R*1.7,rx+Math.cos(an)*R*1.05,cy+Math.sin(an)*R*1.05,C.mag,on*.8,1.2)}
+              [[-.45,-.4],[.45,-.4],[-.45,.4],[.45,.4]].forEach((p,j)=>g.agent(rx+p[0]*R,cy+p[1]*R,ar*.9,t,40+j,col,on,5));g.agent(rx,cy,ar,t,44,'mag',on,6)}
+            if(k===1){const R=Math.min(rw,ih)*.26,P=[[rx,cy-R],[rx-R,cy],[rx+R,cy],[rx,cy+R]];
+              [[0,1],[0,2],[1,3],[2,3]].forEach(([u,v],j)=>{g.line(P[u][0],P[u][1],P[v][0],P[v][1],C.mag,on*.5,1);g.packet(P[u][0],P[u][1],P[v][0],P[v][1],(t*.6+j*.2)%1,'mag',on,4.5)});
+              P.forEach((p,j)=>g.agent(p[0],p[1],ar*.9,t,50+j,j===0?'mag':(turn>j/4?'mag':'gold'),on,5))}
+            if(k===2){const R=Math.min(rw,ih)*.28,a1=[rx-R,cy],a2=[rx+R,cy];
+              c.globalAlpha=on*.7;c.strokeStyle=turn>.5?C.mag:C.link;c.lineWidth=1.2;if(turn>.5)c.setLineDash([3,3]);
+              c.beginPath();c.moveTo(a1[0],a1[1]);c.quadraticCurveTo(rx,cy-R*1.1,a2[0],a2[1]);c.quadraticCurveTo(rx,cy+R*1.1,a1[0],a1[1]);c.stroke();c.setLineDash([]);
+              g.packet(a1[0],a1[1],a2[0],a2[1],(t*.8)%1,turn>.5?'mag':'cyan',on,4.5);g.agent(a1[0],a1[1],ar,t,60,col,on,6);g.agent(a2[0],a2[1],ar,t,61,col,on,6)}})}
+        c.globalCompositeOperation='source-over'})}});
+})();
+
+/* ---------------- Figure 6: amplification (hover to change N and p) ---------------- */
+(()=>{
+  const st={n:1000,p:.001};const MAXD=1000;const hist=[];let flash=[],clock=0;
+  const F=SX.fig('fig-amplify',{seed:6,
+    draw(f,dt){const g=f.g,C=SX.C,t=f.t,c=f.ctx,W=f.W,Hh=f.H;
+      const n=Math.round(st.n),p=st.p,shown=Math.min(n,MAXD),per=n/shown,P=1-Math.pow(1-p,n);
+      const nar=W<520,gw=nar?W-28:W*.58,gx=14,gy=26,gh=nar?Hh*.5:Hh-74;const cols=Math.ceil(Math.sqrt(shown*gw/gh)),rows=Math.ceil(shown/cols),cw=gw/cols,ch=gh/rows,s=Math.max(2,Math.min(cw,ch)*.75);
+      // one trial every 0.9 s
+      clock+=dt;if(clock>.9||!hist.length&&dt===0){clock=0;flash=[];let any=false;
+        for(let i=0;i<shown;i++){const q=1-Math.pow(1-p,per);if(Math.random()<q){flash.push(i);any=true}}hist.push(any);if(hist.length>40)hist.shift()}
+      const fade=Math.max(0,1-clock/.85);
+      c.globalCompositeOperation=C.blend;
+      for(let i=0;i<shown;i++){const x=gx+(i%cols+.5)*cw,y=gy+(Math.floor(i/cols)+.5)*ch;g.dot(x,y,s*1.6,'gold',.55)}
+      for(const i of flash){const x=gx+(i%cols+.5)*cw,y=gy+(Math.floor(i/cols)+.5)*ch;g.dot(x,y,s*5,'mag',fade);g.ring(x,y,s*2.2+(1-fade)*8,C.mag,fade,1.2)}
+      c.globalCompositeOperation='source-over';
+      g.text('shared resource ⟶ '+n.toLocaleString('en-US')+' agents'+(per>1.01?'  (1 dot ≈ '+Math.round(per)+')':''),gx,14,C.dim,.9,9,'left',600);
+      // history strip
+      const hy=nar?gy+gh+22:Hh-22,hw=gw/40;g.text('trials: did at least one agent follow it?',gx,hy-7,C.dim,.9,8.5);
+      hist.forEach((h,k)=>g.fillRect(gx+k*hw+1,hy,hw-2,12,h?C.mag:C.faint,h?.9:.6));
+      const rate=hist.length?hist.filter(Boolean).length/hist.length:0;
+      // big number
+      const rx=nar?gx:gx+gw+24,rw=nar?W-28:W-rx-14,cy=nar?hy+66:Hh*.44;
+      g.text('P(at least one follows)',rx,cy-38,C.dim,.9,9,'left',600);
+      c.globalAlpha=1;c.fillStyle=C.mag2;c.font='italic 400 '+Math.min(nar?40:58,rw*.28)+'px Fraunces, Georgia, serif';c.textAlign='left';c.fillText((P*100).toFixed(P<.1?2:1)+'%',rx,cy+12);
+      g.text('= 1 − (1 − p)^N',rx,cy+34,C.text,.9,10,'left',600);
+      g.text('simulated: '+Math.round(rate*100)+'% of last '+hist.length,rx,cy+52,C.dim,.9,9);
+      g.fillRect(rx,cy+64,rw,6,C.faint,.6);g.fillRect(rx,cy+64,rw*P,6,C.mag,.95);
+    }});
+  if(!F)return;const els=F.el.querySelectorAll('.hs');
+  const reset=()=>{hist.length=0};
+  SX.slider(els[0],{label:'Agents sharing the resource (N)',min:10,max:10000,log:true,value:1000,round:Math.round,format:v=>Math.round(v).toLocaleString('en-US'),onChange:v=>{if(Math.round(v)!==st.n)reset();st.n=v}});
+  SX.slider(els[1],{label:'Per-agent chance of obeying (p)',min:.0001,max:.1,log:true,value:.001,format:v=>(v*100).toFixed(v<.001?3:2)+'%',onChange:v=>{if(Math.abs(v-st.p)/st.p>.02)reset();st.p=v}});
+})();
+
+/* ---------------- Figure 7: prospects ---------------- */
+(()=>{
+  const S=[
+    {t:'Mathematics',s:'proof & computation',x:'In Mathematics, problems are often tested through proof and computation. <span class="sx-note">Note: this section of the Google Doc is still being updated.</span>'},
+    {t:'Natural sciences',s:'wet-lab research, physical experiments',x:'Wet-lab research is used as an illustrative example, because it includes physical experiments, which changes what collaboration requires; agents must coordinate resources (including human time), experimental procedures, and adjust actions based on experiment results, not only exchange information.'},
+    {t:'Engineering',s:'systems that act in the world',x:'A swarm may therefore be well suited to this work, as agents with different expertise could work together to weigh these trade-offs and arrive at a suitable design. Agents can also check one another’s work. Unlike physical experiments, most of these checks and actions can be run in silico. In the longer term, a swarm could form an entire system from inception to physical testing, with the results feeding back into its design before eventual deployment.'},
+    {t:'Social sciences',s:'as a tool and as a subject',x:'In the social sciences, swarms are relevant both as a tool to simulate human social groups and as a subject, as first citizens in the digital world, or as personal delegates of humans in the internet social systems. As a tool, simulations of democratic deliberation studying how groups reach a collective decision seem promising directions. Across users, delegates coordinating shared outcomes can lower coordination costs and find mutually beneficial agreements.'}];
+  let L,cells=[];
+  SX.fig('fig-prospects',{seed:12,hover:1,
+    layout(f){const nar=f.W<620;L={nar,x:6,y:6,w:f.W-12,h:f.H-(nar?12:34)};cells=[];
+      for(let i=0;i<4;i++){if(nar){const cw=L.w/2,ch=L.h/2;cells.push({x:L.x+(i%2)*cw,y:L.y+Math.floor(i/2)*ch,w:cw,h:ch})}else{const cw=L.w/4;cells.push({x:L.x+i*cw,y:L.y,w:cw,h:L.h})}}},
+    hit(f,x,y){const i=cells.findIndex(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h);return i<0?null:i},
+    onHover(f,i){SX.readout(f,'Field '+(i+1)+' of 4 · '+S[i].s,S[i].t,S[i].x)},
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx;
+      if(!L.nar){const ay=f.H-12;g.glow(L.x+8,ay,L.x+L.w-8,ay,C.cyan,.6,1);g.text('▸',L.x+L.w-4,ay+4,C.cyan,.9,11,'right');
+        g.text('more contact with the physical world',L.x+L.w-16,ay-5,C.dim,.85,8.5,'right',600)}
+      cells.forEach((b,i)=>{const on=f.e('s'+i,f.hover===i?1:.6,.1),act=f.hover===i;
+        g.rect(b.x+3,b.y,b.w-6,b.h,act?C.cyan:C.faint,act?.75:.35,1);if(act)g.brackets(b.x+3,b.y,b.w-6,b.h,C.cyan,.9,8,1.5);
+        const nm=b.w<150?['Math','Natural sci.','Engineering','Social sci.'][i]:S[i].t;
+        g.text(nm.toUpperCase(),b.x+10,b.y+16,C.text,on,b.w<150?8:9,'left',700);
+        const X=b.x+8,Y=b.y+24,Wd=b.w-16,Ht=b.h-30,cx=X+Wd/2,ar=Math.max(3.2,Math.min(Wd,Ht)*.035);
+        c.globalCompositeOperation=C.blend;
+        if(i===0){ // proof tree checked in silico
+          const R=Math.min(Wd,Ht)*.26,cy=Y+Ht*.5;
+          const nodes=[[cx,cy-R],[cx-R*.7,cy],[cx+R*.7,cy],[cx-R,cy+R*.9],[cx-R*.35,cy+R*.9],[cx+R*.7,cy+R*.9]],par=[-1,0,0,1,1,2];
+          nodes.forEach((n,k)=>{if(par[k]>=0)g.line(nodes[par[k]][0],nodes[par[k]][1],n[0],n[1],C.link,on*.5,1);const ok=((t*.6+k*.17)%1.4)>.6;
+            g.rect(n[0]-7,n[1]-5,14,10,C.frame,on*.8,1);if(ok)g.tick(n[0],n[1],7,C.green,on)});
+          for(let k=0;k<3;k++){const a=t*.8+k*2.09;g.agent(cx+Math.cos(a)*R*1.35,cy+Math.sin(a)*R*.9,ar,t,k,'gold',on,6)}
+          g.text('section in progress',cx,Y+Ht-4,C.dim,on*.9,8,'center')}
+        if(i===1){ // wet lab: book shared resources (incl. human time), run the experiment, adjust the protocol on results
+          const P=(t*.1)%1,sx=X+4,sy=Y+4,sw=Wd-8,slots=5,book=[[1,.06],[2,.13]],run=P>.2&&P<.45;
+          g.text('shared schedule',sx,sy+7,C.dim,on,7.5);
+          for(let k=0;k<slots;k++){const bk=book.find(q=>q[0]===k),booked=bk&&P>bk[1]+.05,hum=k===2,x0=sx+k*sw/slots+1;
+            g.fillRect(x0,sy+11,sw/slots-2,9,booked?(hum?C.white:C.cyan):C.frame,on*(booked?(run?.9:.6):.25));
+            if(hum)g.text('human',sx+(k+.5)*sw/slots,sy+30,C.dim,on*.85,7,'center');if(k===1)g.text('instrument',sx+(k+.5)*sw/slots,sy+30,C.dim,on*.85,7,'center')}
+          const ix=cx,iy=Y+Ht*.56,iw=Math.min(Wd*.34,60),ih=iw*.7,fill=run?(P-.2)/.25:P>=.45?1:0;
+          g.panel(ix-iw/2,iy-ih/2,iw,ih,'',run?C.cyan:C.frame,on);g.fillRect(ix-iw/2+3,iy+ih/2-3-(ih-6)*fill,iw-6,(ih-6)*fill,C.cyan,on*.3);
+          g.text(P<.2?'experiment · waiting':run?'experiment · running':'experiment',ix,iy+ih/2+11,C.dim,on,7.5,'center');
+          const ag=[[X+Wd*.12,iy-ih*.2],[X+Wd*.14,iy+ih*.85],[X+Wd*.88,iy-ih*.2],[X+Wd*.86,iy+ih*.85]];
+          ag.forEach((p,k)=>{const q=ag[(k+1)%4];g.line(p[0],p[1],q[0],q[1],C.link,on*.35,1);g.packet(p[0],p[1],q[0],q[1],t*.5+k*.25,'cyan',on,4.5);g.line(p[0],p[1],ix,iy,C.faint,on*.5,1)});
+          book.forEach((q,j)=>{const ph=(P-q[1]+.06)/.06;if(ph>0&&ph<1){const p=ag[j*2];g.packet(p[0],p[1],sx+(q[0]+.5)*sw/slots,sy+20,ph,'white',on,5)}});
+          if(P>.45&&P<.52)ag.forEach(p=>g.packet(ix,iy,p[0],p[1],(P-.45)/.07,'green',on,6));
+          ag.forEach((p,k)=>g.agent(p[0],p[1],ar,t,k+4,'gold',on,6));
+          const px0=X+Wd*.06,pw=Wd*.88,py=Y+Ht-12,a0=.42,a1=.56,done=P>.9,prog=P<.2?0:P<.45?(P-.2)/.25*a0:P<.52?a0:P<.6?a0+(P-.52)/.08*(a1-a0):P<.9?a1+(P-.6)/.3*(1-a1):1;
+          g.fillRect(px0,py,pw,4,C.frame,on*.45);
+          if(done)g.fillRect(px0,py,pw,4,C.green,on*.9);
+          else{g.fillRect(px0,py,pw*Math.min(prog,a0),4,C.white,on*.55);
+            if(prog>a0){g.fillRect(px0+pw*a0,py,pw*(Math.min(prog,a1)-a0),4,C.green,on);g.text('adjusted',px0+pw*(a0+a1)/2,py-4,C.green,on,7.5,'center',700)}
+            if(prog>a1)g.fillRect(px0+pw*a1,py,pw*(prog-a1),4,C.white,on*.55)}
+          g.text('protocol',px0,py-4,C.dim,on,7.5)}
+        if(i===2){ // experts collaborate, cross-check, simulate in silico, feed back, then deploy to a physical system
+          const ex=[['Mechanical','gold'],['Electronic','cyan'],['Software','green']],ey=Y+Ht*.17,pts=[];
+          ex.forEach((e,k)=>{const px=X+Wd*(.17+k*.33);pts.push([px,ey]);g.agent(px,ey,ar*1.1,t,k+8,e[1],on,6);g.text(e[0],px,ey+ar+11,C[e[1]==='gold'?'gold2':e[1]],on,b.w<180?6.5:7.5,'center',600)});
+          for(let k=0;k<3;k++){const p=pts[k],q=pts[(k+1)%3];g.line(p[0],p[1],q[0],q[1],C.link,on*.4,1);g.packet(p[0],p[1],q[0],q[1],t*.5+k*.3,'cyan',on,4.5)}
+          const rv=(t*.4)%3;if(rv>2.2){const k=Math.floor(t*.4/3)%3;g.tick(pts[k][0]+ar*2.4,pts[k][1]-ar*2.2,7,C.green,on)}
+          const dx=cx,dy=Y+Ht*.47,dw=Math.min(Wd*.6,110);g.rect(dx-dw/2,dy-9,dw,18,C.frame,on,1.2);g.text('design',dx,dy+3,C.text,on,8,'center',600);
+          pts.forEach((p,k)=>g.line(p[0],p[1]+ar+14,dx,dy-9,C.faint,on*.5,1));
+          const sy=Y+Ht*.7;g.rect(X+Wd*.04,sy-9,Wd*.46,18,C.cyan,on,1,[3,2]);g.text('simulation',X+Wd*.27,sy+3,C.cyan,on,7.5,'center',600);
+          const run=((t*.9)%1);for(let k=0;k<3;k++)if(((t*.9+k*.33)%1)>.5)g.tick(X+Wd*(.1+k*.13),sy+16,6,C.green,on*.9);
+          g.line(dx-dw*.2,dy+9,X+Wd*.27,sy-9,C.link,on*.5,1);g.packet(dx-dw*.2,dy+9,X+Wd*.27,sy-9,run,'cyan',on,4.5);
+          c.globalAlpha=on*.7;c.strokeStyle=C.green;c.lineWidth=1.2;c.setLineDash([3,3]);c.beginPath();c.moveTo(X+Wd*.04,sy);c.quadraticCurveTo(X-2,dy,dx-dw/2,dy);c.stroke();c.setLineDash([]);
+          g.packet(X+Wd*.04,sy,dx-dw/2,dy,(t*.6)%1,'green',on,4.5);g.text('feedback',X+Wd*.02,dy-12,C.green,on*.9,7,'left');
+          const ax=X+Wd*.76,ay=Y+Ht*.86,a1=-1.1+Math.sin(t*1.2)*.35,L1=Math.min(Wd,Ht)*.16,jx=ax+Math.cos(a1)*L1,jy=ay+Math.sin(a1)*L1;
+          g.line(dx+dw*.2,dy+9,ax,ay-L1*1.2,C.link,on*.5,1);g.packet(ax,ay-L1*1.2,dx+dw*.2,dy+9,(t*.3+.5)%1,'green',on,4.5);g.text('feedback',(dx+dw*.2+ax)/2+5,(dy+9+ay-L1*1.2)/2-3,C.green,on*.9,7,'left');g.text('results',(dx+dw*.2+ax)/2+5,(dy+9+ay-L1*1.2)/2+6,C.green,on*.9,7,'left');g.packet(dx+dw*.2,dy+9,ax,ay-L1*1.2,(t*.3)%1,'white',on*.8,4.5);
+          g.fillRect(ax-L1*.45,ay,L1*.9,4,C.frame,on);g.line(ax,ay,jx,jy,C.frame,on,2);g.line(jx,jy,jx+L1*.6,jy+Math.sin(t*1.7)*L1*.3,C.frame,on,2);
+          g.text('physical system',ax,ay+14,C.dim,on,7.5,'center')}
+        if(i===3){ // top: as a tool (simulate a group, reach a collective decision); bottom: as a subject (delegates for people)
+          const mid=Y+Ht*.5;g.line(X,mid,X+Wd,mid,C.faint,on*.7,1);
+          g.text('AS A TOOL',X,Y+8,C.cyan,on,7.5,'left',700);g.text('AS A SUBJECT',X,mid+14,C.cyan,on,7.5,'left',700);
+          const gr=[[.14,.24],[.32,.14],[.48,.28],[.3,.38],[.1,.4]].map(p=>[X+Wd*p[0]+8,Y+Ht*p[1]]);
+          gr.forEach((p,k)=>gr.forEach((q,j)=>{if(j>k)g.line(p[0],p[1],q[0],q[1],C.link,on*.3,1)}));
+          gr.forEach((p,k)=>{g.packet(p[0],p[1],gr[(k+2)%5][0],gr[(k+2)%5][1],t*.5+k*.2,'cyan',on,4);g.agent(p[0],p[1],ar,t,k+20,'gold',on,5)});
+          const dbx=X+Wd*.66,dby=Y+Ht*.22,dbw=Wd*.32,dbh=Ht*.2;g.line(gr[2][0]+ar,gr[2][1],dbx,dby+dbh/2,C.link,on*.6,1);g.packet(gr[2][0],gr[2][1],dbx,dby+dbh/2,(t*.5)%1,'green',on,5);
+          g.rect(dbx,dby,dbw,dbh,C.green,on,1.2);g.tick(dbx+dbw/2,dby+dbh*.32,8,C.green,on);g.text('collective',dbx+dbw/2,dby+dbh*.66,C.text,on,7,'center');g.text('decision',dbx+dbw/2,dby+dbh*.66+9,C.text,on,7,'center');
+          const hy=Y+Ht-18,dy=mid+Ht*.2,hs=[.18,.5,.82].map(p=>X+Wd*p);
+          hs.forEach((hx,k)=>{c.setLineDash([3,3]);g.line(hx,dy+ar,hx,hy-12,C.link,on*.6,1);c.setLineDash([]);g.ring(hx,hy-10,3.5,C.white,on,1.2);g.line(hx,hy-6,hx,hy+2,C.white,on,1.2);g.text('human',hx,hy+12,C.dim,on,7,'center');
+            const n=hs[(k+1)%3];if(k<2){g.line(hx,dy,n,dy,C.cyan,on*.45,1);g.packet(hx,dy,n,dy,t*.5+k*.4,'cyan',on,4.5);g.packet(n,dy,hx,dy,t*.5+k*.4+.5,'white',on*.8,4)}});
+          hs.forEach((hx,k)=>g.agent(hx,dy,ar,t,k+30,'gold',on,5));
+          if(Wd>170)g.text('personal delegates',cx,dy-ar-6,C.dim,on,7,'center');
+          const agree=((t*.3)%1)>.5;g.text(Wd>170?'mutually beneficial agreement':'agreement',cx,dy+ar+13,agree?C.green:C.dim,on*(agree?1:.6),7,'center',agree?700:400)}
+        c.globalCompositeOperation='source-over'})}});
+})();
+
+/* ---------------- Figure 8: evaluation toolbox ---------------- */
+(()=>{
+  const G=[
+    {t:'Capabilities',col:'cyan',n:[['SwarmBench',["L:ruan"],'A benchmark to measure the intelligence of swarms.'],['Vending Bench Arena',["L:andon"],'Compares foundation models in their ability to run a vending machine business.'],['Concordia',["L:smith"],'Used to evaluate cooperation in mixed-motive scenarios.'],['Multi-agent debate',["L:tang"],'Multi-agent debate systems evaluated in reasoning and writing performance.'],['Social deduction games',["L:light", "L:zhu25b", "L:golechha", "L:olson"],'Works focussed on agent performance in social deduction games.']]},
+    {t:'Security of swarms',col:'white',n:[['A2ASecBench',["L:li26a2a"],'Multi-agent security benchmark.'],['NetSafe',["L:yu24"],'Multi-agent security benchmark.'],['GNN detectors',["L:wang25", "L:miao25"],'Graph neural nets used to detect adversarial attacks on multi-agent systems.'],['Inter-agent red-teaming',["L:he25"],'Demonstrates the vulnerabilities of inter-agent communication channels in small swarms.'],['Topology robustness',["11"],'The effect of the system topology on its robustness against adversarial attacks.']]},
+    {t:'Risks posed by swarms',col:'mag',n:[['Sequential monitoring',["L:yueh"],'A sequential monitoring framework for detecting Incremental Attacks.'],['SCHEME',["L:redev"],'Evaluates how successful multi-agent systems are at completing tasks with decomposed plans.'],['MultiAgent4Fraud',["L:ren26"],'Measures financial crime capabilities in multi-agent systems.'],['BazaarBench',["L:wang26"],'Measures financial crime capabilities in multi-agent systems.'],['HELIOS',["L:rose"],'Detects collusion in multi-agent systems by aggregating monitor scores across a system.'],['Colosseum',["L:nakamura"],'Evaluates the abilities of colluding agents to out-compete others when there is a limited reward.'],['MultiAgent4Collusion',["L:ren25"],'A benchmark for evaluating collusion behaviour in swarms.']]},
+    {t:'General scope',col:'green',n:[['MAST-Data',["82"],'Explores failure-modes of swarms.'],['ORBIT',["L:hagag"],'An evaluation coding framework built on Inspect.'],['Transect',["L:pilditch"],'A tool that helps reading and interpreting long-horizon agent output.'],['OASIS',["L:yang25"],'A multi-agent social media simulation environment.'],['AI Village',["L:aivillage"],'Large-scale multi-agent dataset.']]}];
+  const GAPS=[['Misalignment environments','A notable lack of environments which reliably reproduce emergent misaligned behaviour in multi-agents systems.'],['Interpretability data','Limited resources such as datasets with model activations or benchmarks assessing white-box monitoring tools.'],['Multi-axis misalignment','Frameworks that consider misalignment on a multi-axis scale: aligned or not with human goals, and with the goals of the multi-agent system.']];
+  let nodes=[];
+  SX.fig('fig-toolbox',{seed:8,hover:4,
+    layout(f){nodes=[];const W=f.W,Hh=f.H,nar=W<520,cx=nar?[.27,.73,.27,.73]:[.21,.79,.21,.79],cy=nar?[.17,.17,.58,.58]:[.29,.29,.73,.73],R=nar?Math.min(W*.13,Hh*.1):Math.min(W*.095,Hh*.19);
+      G.forEach((g,gi)=>{const ox=W*cx[gi]-(gi%2?0:0),oy=Hh*cy[gi]-8;g.ox=ox;g.oy=oy;g.R=R;
+        g.n.forEach((n,k)=>{const a=k/g.n.length*6.283-1.57+.35;nodes.push({gi,name:n[0],keys:n[1],desc:n[2],x:ox+Math.cos(a)*R*1.2,y:oy+Math.sin(a)*R*.85})})});
+      GAPS.forEach((g,k)=>nodes.push({gap:true,name:g[0],desc:g[1],x:nar?W*(.18+k*.32):W*.5,y:nar?Hh*.9:Hh*(.24+k*.25)}))},
+    hit(f,x,y){let best=null,bd=900;nodes.forEach((n,i)=>{const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=i}});return best},
+    onHover(f,i){const n=nodes[i];if(!n)return;SX.readout(f,n.gap?'Gap · Section 5.3':G[n.gi].t,n.name,n.desc+(n.keys?' '+SX.citeHTML(n.keys):''))},
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx;
+      G.forEach((gr,gi)=>{const own=nodes.filter(n=>!n.gap&&n.gi===gi),hot=f.hover!=null&&nodes[f.hover]&&nodes[f.hover].gi===gi&&!nodes[f.hover].gap;
+        g.text(gr.t.toUpperCase(),gr.ox,gr.oy+4,C[gr.col==='white'?'frame':gr.col==='mag'?'mag2':gr.col],hot?1:.75,9,'center',700);
+        c.globalCompositeOperation=C.blend;
+        own.forEach((n,k)=>{const q=own[(k+1)%own.length];g.line(n.x,n.y,q.x,q.y,C.link,hot?.5:.22,1);g.line(n.x,n.y,gr.ox,gr.oy,C.link,hot?.25:.1,1);g.packet(n.x,n.y,q.x,q.y,t*.3+k*.2,gr.col,hot?1:.5,4)});
+        c.globalCompositeOperation='source-over'});
+      nodes.forEach((n,i)=>{const on=f.hover===i;
+        if(n.gap){g.ring(n.x,n.y,9+Math.sin(t*2+i)*1.5,C.mag,on?1:.7,1.4,[3,3]);g.text('?',n.x,n.y+3.5,C.mag2,on?1:.8,10,'center',700);
+          if(f.W>=520||on)g.text(n.name,n.x,n.y+22,on?C.mag2:C.dim,on?1:.75,8,'center',on?700:400);return}
+        c.globalCompositeOperation=C.blend;g.agent(n.x,n.y,on?6:4,t,i,G[n.gi].col,on?1:.8,6);c.globalCompositeOperation='source-over';
+        if(on)g.brackets(n.x-11,n.y-11,22,22,C.cyan,1,5,1.2);
+        if(f.W<520&&!on)return;const gr=G[n.gi];g.text(n.name+' '+SX.citeText(n.keys),n.x,n.y+(n.y<gr.oy?-10:16),on?C.text:C.dim,on?1:.7,8,'center',on?700:400)});
+      g.text('GAPS',f.W*.5,f.W<520?f.H*.9-24:f.H*.24-24,C.mag2,.85,9,'center',700)}});
+})();
+
+/* ---------------- Figure 9: scaling axes ---------------- */
+(()=>{
+  const st={n:8};let F;
+  const say=()=>{if(!F)return;const n=Math.round(st.n);
+    SX.readout(F,'Number of agents · '+n.toLocaleString('en-US'),n<30?'Increasing the number of agents in a swarm might provide a new scaling axis.':n<300?'It is unclear what the marginal benefit of increasing the number of agents is.':'Faster, or otherwise impossible?',
+      n<30?'Model size and reasoning effort each increase the amount of compute that can be brought to bear on a problem.':n<300?'It is also unclear <em>what problems are particularly amenable to swarm scaling</em>.':'It is also unclear whether swarms ‘merely’ increase the speed of problem-solving due to parallelisation, or if a swarm’s collective intelligence will <em>make otherwise-impossible problems feasible</em>.')};
+  F=SX.fig('fig-scaling',{seed:13,
+    draw(f){const g=f.g,C=SX.C,t=f.t,c=f.ctx,W=f.W,Hh=f.H;const ox=W*.3,oy=Hh*.82,lx=W*.26,ly=W<520?Hh*.5:Hh*.62;
+      const n=Math.round(st.n),fr=Math.log(n)/Math.log(1000);
+      // established axes
+      g.glow(ox,oy,ox-lx*.85,oy+Hh*.08,C.frame,.8,1.2);g.text('model size',ox-lx*.85,oy+Hh*.08+14,C.text,.9,9,'center',600);
+      g.glow(ox,oy,ox,oy-ly,C.frame,.8,1.2);g.text('reasoning effort',ox,oy-ly-8,C.text,.9,9,'center',600);
+      for(let k=1;k<=4;k++){g.fillRect(ox-lx*.85*k/4-2,oy+Hh*.08*k/4-2,4,4,C.frame,.8);g.fillRect(ox-2,oy-ly*k/4-2,4,4,C.frame,.8)}
+      g.text('established',ox-lx*.5,oy-ly*.55,C.dim,.8,8,'center');
+      // agent axis, dashed
+      const ex=ox+W*.62,ey=oy-Hh*.06;c.globalAlpha=.85;c.strokeStyle=C.cyan;c.lineWidth=1.4;c.setLineDash([6,5]);c.lineDashOffset=-t*12;c.beginPath();c.moveTo(ox,oy);c.lineTo(ex,ey);c.stroke();c.setLineDash([]);
+      g.text('number of agents ?',ex-4,ey+18,C.cyan,1,10,'right',700);
+      const px=ox+(ex-ox)*(.08+fr*.86),py=oy+(ey-oy)*(.08+fr*.86);g.ring(px,py,6,C.cyan,1,1.5);
+      // a swarm growing at the marker
+      c.globalCompositeOperation=C.blend;const shown=Math.min(n,160),R=10+Math.sqrt(shown)*4.2;
+      const rr=SX.rng(77);for(let i=0;i<shown;i++){const a=rr()*6.283,d=Math.sqrt(rr())*R,ax=px+Math.cos(a+t*.15*(rr()-.5))*d,ay=py-R-10+Math.sin(a)*d*.7;
+        if(shown<40)g.agent(ax,ay,3.5,t,i,'gold',1,5);else g.dot(ax,ay,6,'gold',.9)}
+      c.globalCompositeOperation='source-over';
+      g.text(n.toLocaleString('en-US')+' agents',px,py-2*R-16,C.gold2,1,9,'center',700);
+      // open questions
+      const nq=W<520,q1y=Hh*.1,qx=nq?W*.72:W*.115;g.rect(qx-(nq?W*.26:W*.11),q1y-12,nq?W*.52:W*.22,22,fr>.5?C.mag:C.faint,.9,1,[4,3]);g.text('faster? (parallelisation)',qx,q1y+3,fr>.5?C.mag2:C.dim,1,8.5,'center',600);
+      g.rect(qx-(nq?W*.26:W*.11),q1y+18,nq?W*.52:W*.22,22,fr>.8?C.mag:C.faint,.9,1,[4,3]);g.text('newly possible?',qx,q1y+33,fr>.8?C.mag2:C.dim,1,8.5,'center',600);
+      g.text('marginal benefit: unknown',qx,q1y+60,C.dim,.9,8.5,'center')}});
+  if(!F)return;
+  SX.slider(F.el.querySelector('.hs'),{label:'Number of agents',min:1,max:1000,log:true,value:8,round:Math.round,format:v=>Math.round(v).toLocaleString('en-US'),onChange:v=>{st.n=v;say()}});
+  say();
+})();
+
+(()=>{const p=document.getElementById('progress-bar');if(!p)return;let tk=false;const u=()=>{const m=document.documentElement.scrollHeight-innerHeight;p.style.width=(m>0?100*scrollY/m:0)+'%';tk=false};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
+</script>
+</body></html>
